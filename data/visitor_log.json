@@ -26,5 +26,215 @@
     "geo": {
       "error": "GeoIP database not available"
     }
+  },
+  {
+    "timestamp": "2026-06-16T13:31:05.248775",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "curl/8.7.1",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:39:13.677941",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.107.1 Chrome/142.0.7444.175 Electron/39.2.3 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "id=49107e34-79c0-4be4-95c0-ab8fb90774ce&vscodeBrowserReqId=1781582953661",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:45:13.205347",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:45:51.361879",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:46:28.930056",
+    "ip": "127.0.0.1",
+    "endpoint": "researcher_dashboard",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/research_dashboard",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:52:21.143124",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:52:28.204066",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": "http://localhost:5000/",
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:52:36.394700",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T13:52:49.196799",
+    "ip": "127.0.0.1",
+    "endpoint": "researcher_dashboard",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/research_dashboard",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T14:00:06.036817",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T14:00:43.693276",
+    "ip": "127.0.0.1",
+    "endpoint": "researcher_dashboard",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/research_dashboard",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T14:06:36.501680",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T14:06:43.900531",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": "http://localhost:5000/",
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T14:06:52.124034",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
+  },
+  {
+    "timestamp": "2026-06-16T14:07:04.934467",
+    "ip": "127.0.0.1",
+    "endpoint": "researcher_dashboard",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "localhost:5000",
+    "path": "/research_dashboard",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP database not available"
+    }
   }
 ]
