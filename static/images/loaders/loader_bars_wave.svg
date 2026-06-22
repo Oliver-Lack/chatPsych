@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 30" width="120" height="30" role="img" aria-label="Loading">
+  <g fill="#ffffff">
+    <rect x="10" y="10" width="10" height="10" rx="2">
+      <animate attributeName="height" values="6;22;6" dur="1s" repeatCount="indefinite" begin="0s" />
+      <animate attributeName="y" values="12;4;12" dur="1s" repeatCount="indefinite" begin="0s" />
+    </rect>
+    <rect x="30" y="10" width="10" height="10" rx="2">
+      <animate attributeName="height" values="6;22;6" dur="1s" repeatCount="indefinite" begin="0.1s" />
+      <animate attributeName="y" values="12;4;12" dur="1s" repeatCount="indefinite" begin="0.1s" />
+    </rect>
+    <rect x="50" y="10" width="10" height="10" rx="2">
+      <animate attributeName="height" values="6;22;6" dur="1s" repeatCount="indefinite" begin="0.2s" />
+      <animate attributeName="y" values="12;4;12" dur="1s" repeatCount="indefinite" begin="0.2s" />
+    </rect>
+    <rect x="70" y="10" width="10" height="10" rx="2">
+      <animate attributeName="height" values="6;22;6" dur="1s" repeatCount="indefinite" begin="0.3s" />
+      <animate attributeName="y" values="12;4;12" dur="1s" repeatCount="indefinite" begin="0.3s" />
+    </rect>
+    <rect x="90" y="10" width="10" height="10" rx="2">
+      <animate attributeName="height" values="6;22;6" dur="1s" repeatCount="indefinite" begin="0.4s" />
+      <animate attributeName="y" values="12;4;12" dur="1s" repeatCount="indefinite" begin="0.4s" />
+    </rect>
+  </g>
+</svg>

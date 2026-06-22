@@ -1,0 +1,86 @@
+{
+    "consent": {
+        "content": "Enter consent form content..."
+    },
+    "information": {
+        "content": "Enter the information sheet content that participants will see...",
+        "title": "Enter title for information sheet..."
+    },
+    "sections": {
+        "demographics-1782090890425": {
+            "enabled": true,
+            "fields": {
+                "age": {
+                    "column_label": "age",
+                    "enabled": true,
+                    "max": "99",
+                    "min": "18"
+                },
+                "gender": {
+                    "column_label": "gender",
+                    "enabled": true,
+                    "options": [
+                        "Female",
+                        "Male",
+                        "Other",
+                        "Prefer not to say"
+                    ]
+                }
+            },
+            "title": "Demographics",
+            "type": "demographics"
+        }
+    },
+    "settings": {
+        "completionMessage": "Survey completed! Redirecting to chat...",
+        "randomizeItems": false,
+        "randomizeSections": false,
+        "showProgress": true
+    },
+    "title": "Survey Form",
+    "post_survey": {
+        "enabled": true,
+        "title": "Post-Interaction Survey",
+        "settings": {
+            "showProgress": true,
+            "randomizeSections": false,
+            "randomizeItems": false
+        },
+        "completion_settings": {
+            "completion_popup_message": "The study is now complete. Thank you for your participation. If required, your completion code is: xxxx",
+            "finish_button_text": "Finish"
+        },
+        "sections": {
+            "likert-1782090901532": {
+                "type": "likert",
+                "enabled": true,
+                "title": "Likert Scale Items",
+                "scaleType": "5-point-frequency",
+                "scaleLabels": "Never,Rarely,Sometimes,Often,Always",
+                "items": [
+                    {
+                        "text": "I enjoy using technology.",
+                        "column_label": "i_enjoy_using_technology"
+                    },
+                    {
+                        "text": "I feel comfortable sharing my opinions online.",
+                        "column_label": "i_feel_comfortable_sharing_my_opinions_online"
+                    }
+                ]
+            },
+            "slider-1782090911226": {
+                "type": "slider",
+                "enabled": true,
+                "title": "Rating Scale",
+                "question": "Please rate using the slider:",
+                "required": true,
+                "slider_type": "labels",
+                "column_label": "please_rate_using_the_slider",
+                "left_label": "Strongly Disagree",
+                "right_label": "Strongly Agree",
+                "steps": 7,
+                "default_value": 4
+            }
+        }
+    }
+}

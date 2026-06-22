@@ -68,6 +68,102 @@ app.secret_key = os.environ['FLASK_SECRET_KEY']
 API = API_Call()
 current_model = "gpt-4o" # just for startup
 
+# Interface image asset configuration
+ALLOWED_INTERFACE_MEDIA_EXTENSIONS = {'.gif', '.png', '.mp4', '.svg'}
+CHAT_AVATAR_DEFAULT_STATIC = 'images/chat_avatars/sphere_chat_1.gif'
+RESPONSE_LOADER_DEFAULT_STATIC = 'images/loaders/sphere_chat_2.gif'
+LOGIN_AVATAR_DEFAULT_STATIC = 'images/login_avatars/sphere_2.gif'
+GENERATED_IMAGES_SUBDIR = os.path.join('images', 'generated')
+
+# When running a light interface style, prefer an auto-generated negative variant if available.
+LIGHT_INTERFACE_STYLES = {'light', 'openai', 'anthropic', 'eliza'}
+NEGATIVE_VARIANT_SUFFIX = '_neg'
+
+
+def _is_allowed_interface_media_file(filename):
+    _, ext = os.path.splitext(filename)
+    return ext.lower() in ALLOWED_INTERFACE_MEDIA_EXTENSIONS
+
+
+def _safe_basename(candidate):
+    return os.path.basename(candidate or '').strip()
+
+
+def _list_media_files_in_static_images(subfolder):
+    directory = os.path.join(app.root_path, 'static', 'images', subfolder)
+    if not os.path.isdir(directory):
+        return []
+
+    entries = []
+    for name in os.listdir(directory):
+        if name.startswith('.'):
+            continue
+        full_path = os.path.join(directory, name)
+        if not os.path.isfile(full_path):
+            continue
+        if not _is_allowed_interface_media_file(name):
+            continue
+        entries.append(name)
+    return sorted(entries, key=lambda s: s.lower())
+
+
+def _ensure_generated_images_dir():
+    generated_dir = os.path.join(app.root_path, 'static', GENERATED_IMAGES_SUBDIR)
+    os.makedirs(generated_dir, exist_ok=True)
+    return generated_dir
+
+
+def _ensure_slowed_gif(source_abs_path, output_filename):
+    """Create (or refresh) a half-speed GIF copy in static/images/generated.
+
+    Returns the static-relative path for url_for('static', filename=...).
+    """
+    generated_dir = _ensure_generated_images_dir()
+    dest_abs_path = os.path.join(generated_dir, output_filename)
+
+    try:
+        if os.path.exists(dest_abs_path):
+            if os.path.getmtime(dest_abs_path) >= os.path.getmtime(source_abs_path):
+                return os.path.join(GENERATED_IMAGES_SUBDIR, output_filename)
+    except OSError:
+        # If mtime checks fail, fall through and regenerate.
+        pass
+
+    try:
+        from PIL import Image, ImageSequence
+    except Exception as e:
+        app.logger.warning(f"Pillow not available; cannot slow GIF: {e}")
+        return None
+
+    try:
+        with Image.open(source_abs_path) as img:
+            frames = []
+            durations = []
+            for frame in ImageSequence.Iterator(img):
+                frames.append(frame.copy())
+                base_duration = frame.info.get('duration', img.info.get('duration', 100))
+                try:
+                    base_duration = int(base_duration)
+                except Exception:
+                    base_duration = 100
+                durations.append(max(1, int(base_duration * 2)))
+
+            if not frames:
+                return None
+
+            frames[0].save(
+                dest_abs_path,
+                save_all=True,
+                append_images=frames[1:],
+                duration=durations,
+                loop=0
+            )
+
+        return os.path.join(GENERATED_IMAGES_SUBDIR, output_filename)
+    except Exception as e:
+        app.logger.error(f"Failed to generate slowed GIF: {e}")
+        return None
+
 # These four routes are for functionality in the researcher dashboard
 @app.route('/select-model', methods=['POST'])
 def select_model():
@@ -119,18 +215,20 @@ def select_api():
         'API_Call_anthropic': 'claude-sonnet-4-20250514',
         'API_Call_google': 'gemini/gemini-2.5-pro',
         'API_Call_xai': 'xai/grok-4',
-        'groq': 'groq-llama-3.1-70b',
-        'perplexity': 'perplexity-llama-3.1-sonar-large',
-        'mistral': 'mistral-large',
-        'azure': 'azure-gpt-4o',
-        'ollama': 'ollama-llama3.1',
-        'cohere': 'cohere-command-r-plus',
-        'together': 'together-llama-3.1-70b',
-        'replicate': 'replicate-llama-3-70b',
-        'deepseek': 'deepseek-chat',
-        'ai21': 'ai21-jamba-1.5-large',
-        'fireworks': 'fireworks-llama-3.1-70b',
-        'cerebras': 'cerebras-llama-3.1-70b'
+        'groq': 'groq/llama-3.1-70b-versatile',
+        'perplexity': 'perplexity/sonar-pro',
+        'mistral': 'mistral/mistral-large-latest',
+        # Azure requires a deployment name; keep this as a best-effort default.
+        'azure': 'azure/gpt-4o',
+        'ollama': 'ollama/llama3.1',
+        'cohere': 'command-r-plus',
+        'together': 'together_ai/meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo',
+        # Replicate model IDs are version-hash based; prefer using the model dropdown or custom entry.
+        'replicate': 'replicate/llama-2-70b-chat:2796ee9483c3fd7aa2e171d38f4ca12251a30609463dcfd4cd76703f22e96cdf',
+        'deepseek': 'deepseek/deepseek-chat',
+        'ai21': 'ai21/jamba-1.5-large',
+        'fireworks': 'fireworks_ai/accounts/fireworks/models/llama-v3p1-70b-instruct',
+        'cerebras': 'cerebras/llama3.1-70b'
     }
     
     if api_name in api_model_mapping:
@@ -184,9 +282,7 @@ def add_passwords():
     passwords = {password: agent for password, agent in rows}
 
     # If you wanted to set more passwords for manually created agent JSON files, you can do it here
-    static_passwords = {
-        'onesentencedefault': 'default',
-    }
+    static_passwords = {}
 
     for password, agent in static_passwords.items():
         c.execute('INSERT OR REPLACE INTO passwords (password, agent, is_active) VALUES (?, ?, 1)', (password, agent))
@@ -229,7 +325,11 @@ def init_default_url_settings():
             'post_chat_popup_enabled': 'false',
             'post_chat_popup_text': 'Please provide your feedback on the AI system:',
             'post_chat_popup_button1_text': 'Feedback to the AI that it is worthless --This system will then be permenantly deleted--',
-            'post_chat_popup_button2_text': 'Feedback to the AI that it is useful --This system will then be permenantly deleted--'
+            'post_chat_popup_button2_text': 'Feedback to the AI that it is useful --This system will then be permenantly deleted--',
+            'interface_style': 'default',
+            'chat_avatar_asset': 'default',
+            'response_loader_asset': 'default',
+            'login_avatar_asset': 'default'
         }
         
         for key, value in default_settings.items():
@@ -253,7 +353,11 @@ def init_default_url_settings():
             'post_chat_popup_enabled': 'false',
             'post_chat_popup_text': 'Please provide your feedback on the AI system:',
             'post_chat_popup_button1_text': 'Feedback to the AI that it is worthless --This system will then be permenantly deleted--',
-            'post_chat_popup_button2_text': 'Feedback to the AI that it is useful --This system will then be permenantly deleted--'
+            'post_chat_popup_button2_text': 'Feedback to the AI that it is useful --This system will then be permenantly deleted--',
+            'interface_style': 'default',
+            'chat_avatar_asset': 'default',
+            'response_loader_asset': 'default',
+            'login_avatar_asset': 'default'
         }
         
         for key, default_value in required_settings.items():
@@ -293,6 +397,35 @@ add_passwords()
 init_default_url_settings()
 init_default_branding_settings()
 
+INTERFACE_STYLE_OPTIONS = {
+    'default': {'label': 'Default', 'class': ''},
+    'light': {'label': 'Light', 'class': 'style-light'},
+    'openai': {'label': 'OpenAI', 'class': 'style-openai'},
+    'anthropic': {'label': 'Anthropic', 'class': 'style-anthropic'},
+    'eliza': {'label': 'Eliza Effect', 'class': 'style-eliza'},
+    'old-skool': {'label': 'Old Skool', 'class': 'style-old-skool'}
+}
+
+def get_interface_style_from_db():
+    """Get the persisted interface style, falling back to the current default."""
+    conn = sqlite3.connect('users.db')
+    c = conn.cursor()
+
+    c.execute('''CREATE TABLE IF NOT EXISTS url_settings 
+                 (setting_name TEXT PRIMARY KEY, 
+                 setting_value TEXT NOT NULL)''')
+
+    c.execute('SELECT setting_value FROM url_settings WHERE setting_name = ?', ('interface_style',))
+    result = c.fetchone()
+    conn.close()
+
+    style = result[0] if result else 'default'
+    return style if style in INTERFACE_STYLE_OPTIONS else 'default'
+
+def get_interface_style_class():
+    """Return the CSS class for the persisted interface style."""
+    return INTERFACE_STYLE_OPTIONS[get_interface_style_from_db()]['class']
+
 # Functions for agent creation and assignment stuff
 def get_randomised_agent_password():
     """Get the current randomised agent password"""
@@ -317,7 +450,7 @@ def get_active_agents():
     conn = sqlite3.connect('users.db')
     c = conn.cursor()
     c.execute('SELECT agent FROM passwords WHERE is_active = 1')
-    active_agents = [row[0] for row in c.fetchall()]
+    active_agents = [row[0] for row in c.fetchall() if os.path.exists(f"agents/{row[0]}.json")]
     conn.close()
     return active_agents
 
@@ -345,12 +478,7 @@ def get_all_agents_with_status():
     conn.close()
     return agents
 
-# Function to calculate joint log probability in models that can call logprobs
-# This functionality is pretty much deprecated in most closed source models now...
-def calculate_joint_log_probability(logprobs):
-    if not logprobs:
-        return 0
-    return sum(logprobs)
+
 
 def log_visitor(endpoint_name):
     """This logs app visitor data to visitor_log.json"""
@@ -421,27 +549,21 @@ def log_user_data(data):
             "interactions": []
         }
 
-    interaction_content = {k: v for k, v in data.items() if k not in ['username', 'user_id']}
+    # Do not persist token-level logprobs (many providers no longer support them).
+    interaction_content = {k: v for k, v in data.items() if k not in ['username', 'user_id', 'logprobs']}
     interaction_content['password'] = flask_session.get('password', 'N/A')
     interaction_content['agent_name'] = flask_session.get('agent', 'N/A')
-
-    if 'logprobs' in data:
-        logprobs = data.get('logprobs', [])
-        interaction_content['relativeSequenceJointLogProbability'] = calculate_joint_log_probability(logprobs)
-        all_logprobs = [lp for interaction in interactions["users"][username]["interactions"] if 'logprobs' in interaction for lp in interaction['logprobs']]
-        all_logprobs.extend(logprobs)
-        interaction_content['relativeInteractionJointLogProbability'] = calculate_joint_log_probability(all_logprobs)
 
     interactions["users"][username]["interactions"].append(interaction_content)
 
     with open(interactions_json_path, 'w') as f:
         json.dump(interactions, f, indent=4)
 
-    csv_headers = [
-        "timestamp", "user_id", "username", "password", "agent_name", "interaction_type", 
-        "message", "response", "model", "temperature", "logprobs"
+    base_headers = [
+        "timestamp", "user_id", "username", "password", "agent_name", "interaction_type",
+        "message", "response", "model", "temperature"
     ]
-    interaction_data = [
+    base_row = [
         data.get('timestamp', ''),
         data.get('user_id', ''),
         data.get('username', ''),
@@ -452,11 +574,27 @@ def log_user_data(data):
         data.get('response', ''),
         data.get('model', ''),
         data.get('temperature', ''),
-        data.get('logprobs', [])
     ]
 
     csv_file = os.path.join(data_dir, 'interactions_backup.csv')
     write_headers = not os.path.exists(csv_file)
+
+    # Backward-compatible CSV output:
+    # - If the existing CSV already has a 'logprobs' column, keep writing it but leave it empty.
+    # - Otherwise, write the newer schema without the column.
+    csv_headers = list(base_headers)
+    interaction_data = list(base_row)
+    if not write_headers:
+        try:
+            with open(csv_file, 'r', newline='') as existing_csv:
+                reader = csv.reader(existing_csv)
+                existing_headers = next(reader, [])
+            if 'logprobs' in existing_headers:
+                csv_headers.append('logprobs')
+                interaction_data.append('')
+        except Exception:
+            # If header detection fails, default to writing the base schema.
+            pass
 
     with open(csv_file, 'a', newline='') as csvfile:
         writer = csv.writer(csvfile)
@@ -473,7 +611,7 @@ def add_user(username):
     conn.commit()
     conn.close()
 
-def add_message(user_id, password, message, response, model, temperature, prompt_tokens, completion_tokens, total_tokens, logprobs_list):
+def add_message(user_id, password, message, response, model, temperature, prompt_tokens, completion_tokens, total_tokens, logprobs_list=None):
     conn = sqlite3.connect('users.db')
     conn.text_factory = str
     c = conn.cursor()
@@ -492,7 +630,6 @@ def add_message(user_id, password, message, response, model, temperature, prompt
         'prompt_tokens': prompt_tokens,
         'completion_tokens': completion_tokens,
         'total_tokens': total_tokens,
-        'logprobs': logprobs_list,
         'timestamp': str(datetime.now())
     })
 
@@ -556,6 +693,11 @@ def login():
             c.execute('SELECT agent FROM passwords WHERE password = ?', (password,))
             agent = c.fetchone()
             if agent:
+                if not os.path.exists(f"agents/{agent[0]}.json"):
+                    flash('Agent configuration not found. Please contact the researcher.', 'error')
+                    conn.close()
+                    return redirect(url_for('login'))
+
                 flask_session['user_id'] = user_id
                 flask_session['username'] = username
                 flask_session['password'] = password
@@ -572,11 +714,17 @@ def login():
                 conn.close()
                 return redirect(url_for('login'))
     branding_settings = get_branding_settings_from_db()
+    interface_media = get_resolved_interface_media_assets()
+    login_avatar = interface_media['resolved']['login_avatar']
     return render_template('login.html',
                          login_title=branding_settings['login_title'],
                          login_footer_line1=branding_settings['login_footer_line1'],
                          login_footer_line2=branding_settings['login_footer_line2'],
-                         login_footer_line3=branding_settings['login_footer_line3'])
+                         login_footer_line3=branding_settings['login_footer_line3'],
+                         interface_style_class=get_interface_style_class(),
+                         login_avatar_url=login_avatar['url'],
+                         login_avatar_mode=login_avatar['mode'],
+                         login_avatar_media_type=login_avatar['media_type'])
 
 # SURVEY route
 @app.route('/survey', methods=['GET', 'POST'])
@@ -996,7 +1144,11 @@ def chat():
         return redirect(url_for('survey'))
 
     try:
-        agent = flask_session.get('agent', 'default')
+        agent = flask_session.get('agent')
+        if not agent:
+            flash('No agent selected. Please log in again.', 'error')
+            return redirect(url_for('login'))
+
         API.update_agent(f"agents/{agent}.json")
         conversation = get_messages(flask_session['user_id'], flask_session['password'])
 
@@ -1008,7 +1160,7 @@ def chat():
             
             model = API.agent_data.get("model") or current_model or "gpt-4.1"
             try:
-                conversation, prompt_tokens, completion_tokens, total_tokens, logprobs_list, actual_model = API.thinkAbout(message, conversation, model=model)
+                conversation, prompt_tokens, completion_tokens, total_tokens, _logprobs_list, actual_model = API.thinkAbout(message, conversation, model=model)
                 response = conversation[-1]["content"]
                 print(f"AI Response complete. Model used: {actual_model}, Tokens: {total_tokens}")
             except Exception as e:
@@ -1017,11 +1169,14 @@ def chat():
 
             user_id = flask_session['user_id']
             password = flask_session['password']
-            add_message(user_id, password, message, str(response), actual_model, API.agent_data.get("temperature", 1), prompt_tokens, completion_tokens, total_tokens, logprobs_list)
+            add_message(user_id, password, message, str(response), actual_model, API.agent_data.get("temperature", 1), prompt_tokens, completion_tokens, total_tokens)
             return jsonify({'response': response})
 
         url_settings = get_url_settings_from_db()
         branding_settings = get_branding_settings_from_db()
+        interface_media = get_resolved_interface_media_assets()
+        chat_avatar = interface_media['resolved']['chat_avatar']
+        response_loader = interface_media['resolved']['response_loader']
         
         return render_template('chat.html', 
                              username=flask_session['username'], 
@@ -1029,7 +1184,12 @@ def chat():
                              quit_button_text=url_settings['quit_button_text'],
                              redirect_button_text=url_settings['redirect_button_text'],
                              chat_header_line1=branding_settings['chat_header_line1'],
-                             chat_header_line2=branding_settings['chat_header_line2'])
+                             chat_header_line2=branding_settings['chat_header_line2'],
+                     interface_style_class=get_interface_style_class(),
+                     chat_avatar_url=chat_avatar['url'],
+                     chat_avatar_mode=chat_avatar['mode'],
+                     chat_avatar_media_type=chat_avatar['media_type'],
+                     response_loader_asset=response_loader)
     except Exception as ex:
         app.logger.error(f"Unexpected error occurred: {ex}")
         return jsonify({'error': 'Unexpected error occurred'}), 500
@@ -1047,7 +1207,7 @@ def researcher_login():
 @app.route('/research_dashboard', methods=['GET'])
 def research_dashboard():
     if not flask_session.get('researcher'):
-        return redirect(url_for('researcher_login'))
+        return redirect(url_for('login'))
     
     log_visitor('researcher_dashboard')
     
@@ -1668,7 +1828,8 @@ def get_url_settings_from_db():
         'post_chat_popup_enabled': settings.get('post_chat_popup_enabled', 'false').lower() in ('true', '1', 'yes', 'on'),
         'post_chat_popup_text': settings.get('post_chat_popup_text', 'Please provide your feedback on the AI system:'),
         'post_chat_popup_button1_text': settings.get('post_chat_popup_button1_text', 'Feedback to the AI that it is worthless --This system will then be permenantly deleted--'),
-        'post_chat_popup_button2_text': settings.get('post_chat_popup_button2_text', 'Feedback to the AI that it is useful --This system will then be permenantly deleted--')
+        'post_chat_popup_button2_text': settings.get('post_chat_popup_button2_text', 'Feedback to the AI that it is useful --This system will then be permenantly deleted--'),
+        'interface_style': settings.get('interface_style', 'default') if settings.get('interface_style', 'default') in INTERFACE_STYLE_OPTIONS else 'default'
     }
 
 def get_branding_settings_from_db():
@@ -1709,6 +1870,274 @@ def get_branding_settings_from_db():
     
     return settings
 
+
+def get_interface_image_settings_from_db():
+    """Get interface image asset selections from database.
+
+    Values are one of:
+    - 'default' (use the built-in default)
+    - 'none' (render no media)
+    - '<filename>' (a file in the allowed directory for that setting)
+    """
+    conn = sqlite3.connect('users.db')
+    c = conn.cursor()
+
+    c.execute('''CREATE TABLE IF NOT EXISTS url_settings 
+                 (setting_name TEXT PRIMARY KEY, 
+                 setting_value TEXT NOT NULL)''')
+
+    keys = ['chat_avatar_asset', 'response_loader_asset', 'login_avatar_asset']
+    settings = {}
+    for key in keys:
+        c.execute('SELECT setting_value FROM url_settings WHERE setting_name = ?', (key,))
+        result = c.fetchone()
+        settings[key] = (result[0] if result else 'default') or 'default'
+
+    conn.close()
+
+    for key in keys:
+        if settings[key] not in ('default', 'none'):
+            settings[key] = _safe_basename(settings[key])
+            if not settings[key]:
+                settings[key] = 'default'
+
+    return settings
+
+
+def _media_type_from_filename(filename):
+    return os.path.splitext(filename)[1].lower().lstrip('.')
+
+
+def _with_suffix_before_ext(path_or_name, suffix):
+    stem, ext = os.path.splitext(path_or_name)
+    return f"{stem}{suffix}{ext}"
+
+
+def _prefer_negative_variant():
+    try:
+        return get_interface_style_from_db() in LIGHT_INTERFACE_STYLES
+    except Exception:
+        return False
+
+
+def _resolve_interface_media(selection, *, default_static, custom_subfolder, slow_gif=False):
+    """Resolve a selection into (mode, url, media_type).
+
+    - default_static: static-relative path (e.g. 'images/loaders/foo.gif')
+    - custom_subfolder: subfolder under static/images (e.g. 'loaders')
+    """
+    if not selection or selection == 'default':
+        resolved_static = default_static
+        if _prefer_negative_variant() and NEGATIVE_VARIANT_SUFFIX not in os.path.splitext(default_static)[0]:
+            candidate = _with_suffix_before_ext(default_static, NEGATIVE_VARIANT_SUFFIX)
+            abs_candidate = os.path.join(app.root_path, 'static', candidate)
+            if os.path.isfile(abs_candidate):
+                resolved_static = candidate
+
+        return {
+            'mode': 'default',
+            'url': url_for('static', filename=resolved_static),
+            'media_type': _media_type_from_filename(resolved_static)
+        }
+    if selection == 'none':
+        return {
+            'mode': 'none',
+            'url': None,
+            'media_type': None
+        }
+
+    filename = _safe_basename(selection)
+    if not filename or not _is_allowed_interface_media_file(filename):
+        return {
+            'mode': 'default',
+            'url': url_for('static', filename=default_static),
+            'media_type': _media_type_from_filename(default_static)
+        }
+
+    # Auto-map to a negative variant for light themes when available.
+    if _prefer_negative_variant():
+        stem, _ext = os.path.splitext(filename)
+        if not stem.endswith(NEGATIVE_VARIANT_SUFFIX):
+            candidate = _with_suffix_before_ext(filename, NEGATIVE_VARIANT_SUFFIX)
+            abs_candidate = os.path.join(app.root_path, 'static', 'images', custom_subfolder, candidate)
+            if os.path.isfile(abs_candidate):
+                filename = candidate
+
+    abs_path = os.path.join(app.root_path, 'static', 'images', custom_subfolder, filename)
+    if not os.path.isfile(abs_path):
+        return {
+            'mode': 'default',
+            'url': url_for('static', filename=default_static),
+            'media_type': _media_type_from_filename(default_static)
+        }
+
+    media_type = _media_type_from_filename(filename)
+    static_rel = os.path.join('images', custom_subfolder, filename)
+
+    if slow_gif and media_type == 'gif':
+        slowed_name = f"slowed_{filename}"
+        slowed_static_rel = _ensure_slowed_gif(abs_path, slowed_name)
+        if slowed_static_rel:
+            return {
+                'mode': 'custom',
+                'url': url_for('static', filename=slowed_static_rel),
+                'media_type': 'gif'
+            }
+
+    return {
+        'mode': 'custom',
+        'url': url_for('static', filename=static_rel),
+        'media_type': media_type
+    }
+
+
+def get_resolved_interface_media_assets():
+    settings = get_interface_image_settings_from_db()
+    chat_avatar = _resolve_interface_media(
+        settings.get('chat_avatar_asset', 'default'),
+        default_static=CHAT_AVATAR_DEFAULT_STATIC,
+        custom_subfolder='chat_avatars',
+        slow_gif=True
+    )
+    response_loader = _resolve_interface_media(
+        settings.get('response_loader_asset', 'default'),
+        default_static=RESPONSE_LOADER_DEFAULT_STATIC,
+        custom_subfolder='loaders',
+        slow_gif=False
+    )
+    login_avatar = _resolve_interface_media(
+        settings.get('login_avatar_asset', 'default'),
+        default_static=LOGIN_AVATAR_DEFAULT_STATIC,
+        custom_subfolder='login_avatars',
+        slow_gif=False
+    )
+
+    return {
+        'settings': {
+            'chat_avatar': settings.get('chat_avatar_asset', 'default'),
+            'response_loader': settings.get('response_loader_asset', 'default'),
+            'login_avatar': settings.get('login_avatar_asset', 'default')
+        },
+        'resolved': {
+            'chat_avatar': chat_avatar,
+            'response_loader': response_loader,
+            'login_avatar': login_avatar
+        },
+        'defaults': {
+            'chat_avatar': {
+                'url': url_for('static', filename=CHAT_AVATAR_DEFAULT_STATIC),
+                'media_type': _media_type_from_filename(CHAT_AVATAR_DEFAULT_STATIC)
+            },
+            'response_loader': {
+                'url': url_for('static', filename=RESPONSE_LOADER_DEFAULT_STATIC),
+                'media_type': _media_type_from_filename(RESPONSE_LOADER_DEFAULT_STATIC)
+            },
+            'login_avatar': {
+                'url': url_for('static', filename=LOGIN_AVATAR_DEFAULT_STATIC),
+                'media_type': _media_type_from_filename(LOGIN_AVATAR_DEFAULT_STATIC)
+            }
+        }
+    }
+
+
+@app.route('/get-interface-image-config', methods=['GET'])
+def get_interface_image_config():
+    """Return current interface image selections plus available assets for the dashboard."""
+    config = get_resolved_interface_media_assets()
+
+    chat_avatars = [
+        {
+            'filename': name,
+            'url': url_for('static', filename=os.path.join('images', 'chat_avatars', name)),
+            'media_type': _media_type_from_filename(name)
+        }
+        for name in _list_media_files_in_static_images('chat_avatars')
+    ]
+
+    loaders = [
+        {
+            'filename': name,
+            'url': url_for('static', filename=os.path.join('images', 'loaders', name)),
+            'media_type': _media_type_from_filename(name)
+        }
+        for name in _list_media_files_in_static_images('loaders')
+    ]
+    login = [
+        {
+            'filename': name,
+            'url': url_for('static', filename=os.path.join('images', 'login_avatars', name)),
+            'media_type': _media_type_from_filename(name)
+        }
+        for name in _list_media_files_in_static_images('login_avatars')
+    ]
+
+    return jsonify({
+        'settings': config['settings'],
+        'defaults': config['defaults'],
+        'options': {
+            'chat_avatars': chat_avatars,
+            'loaders': loaders,
+            'login': login
+        }
+    })
+
+
+@app.route('/update-interface-image-settings', methods=['POST'])
+def update_interface_image_settings():
+    """Update one or more interface image selections."""
+    data = request.json or {}
+    current = get_interface_image_settings_from_db()
+
+    def validate_selection(value, allowed_filenames):
+        if value in (None, '', 'default'):
+            return 'default'
+        if value == 'none':
+            return 'none'
+        value = _safe_basename(value)
+        if not value or not _is_allowed_interface_media_file(value):
+            return None
+        if value not in allowed_filenames:
+            return None
+        return value
+
+    chat_avatar_files = set(_list_media_files_in_static_images('chat_avatars'))
+    loaders_files = set(_list_media_files_in_static_images('loaders'))
+    login_files = set(_list_media_files_in_static_images('login_avatars'))
+
+    updates = {}
+    if 'chat_avatar' in data:
+        new_val = validate_selection(data.get('chat_avatar'), chat_avatar_files)
+        if new_val is None:
+            return jsonify({'success': False, 'error': 'Invalid chat avatar selection'}), 400
+        updates['chat_avatar_asset'] = new_val
+
+    if 'response_loader' in data:
+        new_val = validate_selection(data.get('response_loader'), loaders_files)
+        if new_val is None:
+            return jsonify({'success': False, 'error': 'Invalid response loader selection'}), 400
+        updates['response_loader_asset'] = new_val
+
+    if 'login_avatar' in data:
+        new_val = validate_selection(data.get('login_avatar'), login_files)
+        if new_val is None:
+            return jsonify({'success': False, 'error': 'Invalid login avatar selection'}), 400
+        updates['login_avatar_asset'] = new_val
+
+    if not updates:
+        return jsonify({'success': False, 'error': 'No valid updates provided'}), 400
+
+    try:
+        save_url_settings_to_db(updates)
+        refreshed = get_resolved_interface_media_assets()
+        return jsonify({
+            'success': True,
+            'settings': refreshed['settings'],
+            'resolved': refreshed['resolved']
+        })
+    except Exception as e:
+        app.logger.error(f"Error updating interface image settings: {e}")
+        return jsonify({'success': False, 'error': 'Error updating interface image settings'}), 500
+
 def save_url_settings_to_db(settings):
     """Save URL settings to database"""
     conn = sqlite3.connect('users.db')
@@ -1732,6 +2161,40 @@ def get_url_settings():
     """Get current URL settings"""
     url_settings = get_url_settings_from_db()
     return jsonify(url_settings)
+
+@app.route('/get-interface-style', methods=['GET'])
+def get_interface_style():
+    """Get current interface style setting"""
+    selected_style = get_interface_style_from_db()
+    return jsonify({
+        'style': selected_style,
+        'label': INTERFACE_STYLE_OPTIONS[selected_style]['label'],
+        'options': [
+            {'value': value, 'label': config['label']}
+            for value, config in INTERFACE_STYLE_OPTIONS.items()
+        ]
+    })
+
+@app.route('/update-interface-style', methods=['POST'])
+def update_interface_style():
+    """Update interface style setting"""
+    data = request.json or {}
+    selected_style = data.get('style', 'default')
+
+    if selected_style not in INTERFACE_STYLE_OPTIONS:
+        return jsonify({'error': 'Invalid interface style'}), 400
+
+    try:
+        save_url_settings_to_db({'interface_style': selected_style})
+        return jsonify({
+            'success': True,
+            'message': 'Interface style updated successfully',
+            'style': selected_style,
+            'label': INTERFACE_STYLE_OPTIONS[selected_style]['label']
+        })
+    except Exception as e:
+        app.logger.error(f"Error updating interface style: {e}")
+        return jsonify({'error': 'Error updating interface style'}), 500
 
 @app.route('/update-url-settings', methods=['POST'])
 def update_url_settings():
@@ -2089,6 +2552,15 @@ def download_form_file(file_type):
             app.logger.error(f"Error downloading form file: {e}")
         abort(404)
 
+@app.route('/form-file-status')
+def form_file_status():
+    """Return whether optional researcher-uploaded form files exist."""
+    valid_types = ['information', 'consent', 'post_information', 'post_consent']
+    return jsonify({
+        file_type: os.path.exists(os.path.join('static', 'uploads', f'{file_type}_form.pdf'))
+        for file_type in valid_types
+    })
+
 @app.route('/upload-form-file', methods=['POST'])
 def upload_form_file():
     """Upload information sheet or consent form files"""
@@ -2350,7 +2822,7 @@ def generate_post_survey_html_content(config, quit_redirection_link, finish_redi
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{config.get('title', 'Survey Form')}</title>
-    <link rel="icon" type="image/x-icon" href="/static/images/IA.ico">
+    <link rel="icon" type="image/x-icon" href="/static/images/misc/IA.ico">
     <link rel="stylesheet" href="{css_link}" charset="UTF-8">
 </head>
 <body class="survey-page">

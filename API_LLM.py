@@ -3,6 +3,9 @@
 import os
 import json
 import warnings
+import re
+from functools import lru_cache
+
 import litellm
 from litellm import completion
 
@@ -65,18 +68,18 @@ MODEL_DISPLAY_NAMES = {
     # Custom Model
     "custom": "Custom Model (Enter model name manually)",
     
-    # OpenAI - GPT-5 Series (Latest)
-    "gpt-5.2": "GPT-5.2 (Latest)",
+    # OpenAI - GPT-5 Series
+    "gpt-5.2": "GPT-5.2",
     "gpt-5.2-2025-12-11": "GPT-5.2 (Dec 2025)",
     "gpt-5.2-pro": "GPT-5.2 Pro",
     "gpt-5.2-pro-2025-12-11": "GPT-5.2 Pro (Dec 2025)",
-    "gpt-5.2-chat-latest": "GPT-5.2 Chat (Latest)",
+    "gpt-5.2-chat-latest": "GPT-5.2 Chat",
     "gpt-5.2-codex": "GPT-5.2 Codex (Agentic Coding)",
     "gpt-5.3-codex": "GPT-5.3 Codex (Most Capable)",
     
     # OpenAI - GPT-5.1 Series
     "gpt-5.1": "GPT-5.1",
-    "gpt-5.1-chat-latest": "GPT-5.1 Chat (Latest)",
+    "gpt-5.1-chat-latest": "GPT-5.1 Chat",
     "gpt-5.1-codex": "GPT-5.1 Codex",
     "gpt-5.1-codex-mini": "GPT-5.1 Codex Mini",
     "gpt-5.1-codex-max": "GPT-5.1 Codex Max (Long-running)",
@@ -89,7 +92,7 @@ MODEL_DISPLAY_NAMES = {
     "gpt-5-nano": "GPT-5 Nano",
     "gpt-5-nano-2025-08-07": "GPT-5 Nano (Aug 2025)",
     "gpt-5-pro": "GPT-5 Pro",
-    "gpt-5-chat-latest": "GPT-5 Chat (Latest)",
+    "gpt-5-chat-latest": "GPT-5 Chat",
     "gpt-5-codex": "GPT-5 Codex",
     
     # OpenAI - GPT-4 Series
@@ -118,10 +121,10 @@ MODEL_DISPLAY_NAMES = {
     "o1-preview": "o1 Preview",
     "o1-mini": "o1 Mini",
     
-    # Anthropic - Claude 4.6 (Latest)
-    "claude-opus-4-6": "Claude Opus 4.6 (Latest)",
+    # Anthropic - Claude 4.6
+    "claude-opus-4-6": "Claude Opus 4.6",
     "claude-opus-4-6-20260205": "Claude Opus 4.6 (Feb 2026)",
-    "claude-sonnet-4-6": "Claude Sonnet 4.6 (Latest)",
+    "claude-sonnet-4-6": "Claude Sonnet 4.6",
     
     # Anthropic - Claude 4.5
     "claude-sonnet-4-5": "Claude Sonnet 4.5",
@@ -158,7 +161,7 @@ MODEL_DISPLAY_NAMES = {
     "claude-3-opus": "Claude 3 Opus",
     "claude-3-opus-20240229": "Claude 3 Opus (Feb 2024)",
     
-    # Google AI Studio - Gemini 3.x Series (Latest)
+    # Google AI Studio - Gemini 3.x Series
     "gemini/gemini-3.1-pro-preview": "Gemini 3.1 Pro (Preview)",
     "gemini/gemini-3-flash-preview": "Gemini 3 Flash (Preview)",
     "gemini/gemini-3-pro-preview": "Gemini 3 Pro (Preview)",
@@ -184,7 +187,7 @@ MODEL_DISPLAY_NAMES = {
     
     # Google AI Studio - Gemini 1.5 Series
     "gemini/gemini-1.5-pro": "Gemini 1.5 Pro",
-    "gemini/gemini-1.5-pro-latest": "Gemini 1.5 Pro (Latest)",
+    "gemini/gemini-1.5-pro-latest": "Gemini 1.5 Pro",
     "gemini/gemini-1.5-flash": "Gemini 1.5 Flash",
     "gemini/gemini-pro": "Gemini Pro",
     "gemini/gemini-pro-vision": "Gemini Pro Vision",
@@ -193,7 +196,7 @@ MODEL_DISPLAY_NAMES = {
     "xai/grok-4": "Grok 4",
     "xai/grok-3": "Grok 3",
     "xai/grok-3-mini-beta": "Grok 3 Mini Beta",
-    "xai/grok-2-latest": "Grok 2 (Latest)",
+    "xai/grok-2-latest": "Grok 2",
     "xai/grok-2": "Grok 2",
     "xai/grok-beta": "Grok Beta",
     
@@ -213,7 +216,7 @@ MODEL_DISPLAY_NAMES = {
     "perplexity/r1-1776": "Perplexity R1-1776",
     
     # Mistral
-    "mistral/mistral-large-latest": "Mistral Large (Latest)",
+    "mistral/mistral-large-latest": "Mistral Large",
     "mistral/mistral-large-2411": "Mistral Large 24.11",
     "mistral/mistral-medium-latest": "Mistral Medium",
     "mistral/mistral-small-latest": "Mistral Small",
@@ -281,10 +284,141 @@ MODEL_DISPLAY_NAMES = {
     "cerebras/llama3.2-3b": "Cerebras Llama 3.2 3B (Ultra-fast)"
 }
 
+# Backward-compatibility for older saved agent configs.
+# These legacy IDs were previously shown in the UI but are not valid LiteLLM model identifiers.
+LEGACY_MODEL_ALIASES = {
+    # Ollama (old UI used a hyphen instead of provider/model)
+    "ollama-llama3.1": "ollama/llama3.1",
+    "ollama-llama3.2": "ollama/llama3.2",
+    "ollama-llama3": "ollama/llama3",
+    "ollama-llama2": "ollama/llama2",
+    "ollama-codellama": "ollama/codellama",
+    "ollama-mistral": "ollama/mistral",
+    "ollama-phi3": "ollama/phi3",
+    "ollama-gemma2": "ollama/gemma2",
+
+    # Provider prefixes missing
+    "deepseek-chat": "deepseek/deepseek-chat",
+    "deepseek-reasoner": "deepseek/deepseek-reasoner",
+    "deepseek-coder": "deepseek/deepseek-coder",
+
+    "ai21-jamba-1.5-large": "ai21/jamba-1.5-large",
+    "ai21-jamba-1.5-mini": "ai21/jamba-1.5-mini",
+    "ai21-jamba-instruct": "ai21/jamba-instruct",
+
+    # Groq (old mapping used hyphenated names)
+    "groq-llama-3.1-70b": "groq/llama-3.1-70b-versatile",
+    "groq-llama-3.1-8b": "groq/llama-3.1-8b-instant",
+
+    # Cohere (old mapping used prefixed strings)
+    "cohere-command-r-plus": "command-r-plus",
+    "cohere-command-r": "command-r",
+}
+
+_LEGACY_PROVIDER_DASH_RE = re.compile(r"^(?P<provider>[a-zA-Z0-9_]+)-(?P<rest>.+)$")
+
+
+def normalize_model_name(model: str) -> str:
+    """Normalize a user/agent-provided model string into a LiteLLM-compatible identifier.
+
+    This keeps older saved agents working even if the UI/model naming scheme changed.
+    """
+    if not model:
+        return model
+    model = str(model).strip()
+    if not model:
+        return model
+
+    # Explicit aliases first
+    if model in LEGACY_MODEL_ALIASES:
+        return LEGACY_MODEL_ALIASES[model]
+
+    # Convert common legacy pattern: provider-model -> provider/model
+    match = _LEGACY_PROVIDER_DASH_RE.match(model)
+    if match:
+        provider = match.group("provider").lower()
+        rest = match.group("rest")
+
+        if provider in {"ollama", "deepseek", "ai21", "groq", "mistral", "perplexity", "cerebras"}:
+            return f"{provider}/{rest}"
+
+        # Azure is special (deployment names) — keep as-is unless user explicitly uses azure/<deployment>
+        # because "azure/<model>" may not exist in their account.
+
+    return model
+
+
+@lru_cache(maxsize=1)
+def _litellm_chat_models() -> list[str]:
+    """Return LiteLLM models that should work with `completion(messages=...)`.
+
+    We restrict to models whose catalog entry indicates chat-like endpoints.
+    """
+    models: list[str] = []
+    model_cost = getattr(litellm, "model_cost", {}) or {}
+    for name in getattr(litellm, "model_list", []) or []:
+        info = model_cost.get(name)
+        mode = info.get("mode") if isinstance(info, dict) else None
+        if mode in {"chat", "responses"}:
+            models.append(name)
+    return models
+
+
+_LATEST_PAREN_RE = re.compile(r"\s*\(\s*latest\s*\)\s*", re.IGNORECASE)
+_LATEST_TOKEN_RE = re.compile(r"([-_/])latest(?=([-_/]|$))", re.IGNORECASE)
+
+
+def _sanitize_model_display(display: str) -> str:
+    """Remove 'latest' markers from user-visible model labels.
+
+    Keeps the model `value` intact; only affects what is shown in <select> menus.
+    """
+    if display is None:
+        return ""
+    cleaned = _LATEST_PAREN_RE.sub(" ", str(display))
+    cleaned = _LATEST_TOKEN_RE.sub("", cleaned)
+    return " ".join(cleaned.split())
+
 def get_available_models():
-    """Get a list of all AI models that can be used in the interface"""
-    return [{"value": model, "display": MODEL_DISPLAY_NAMES.get(model, model)} 
-            for model in MODEL_DISPLAY_NAMES.keys()]
+    """Get a list of AI models that can be used in the interface.
+
+    This is generated from LiteLLM's internal catalog so new models/providers appear
+    automatically when LiteLLM is updated.
+    """
+    models: list[str] = ["custom"]
+
+    # Add all chat-capable models from LiteLLM's catalog.
+    # (This can be a large list; the dashboard uses a plain <select>.)
+    try:
+        models.extend(_litellm_chat_models())
+    except Exception as e:
+        # Fall back to the legacy curated list if LiteLLM catalog is unavailable
+        print(f"Warning: failed to load LiteLLM model catalog ({e}); using legacy list")
+        models.extend([m for m in MODEL_DISPLAY_NAMES.keys() if m != "custom"])
+
+    # Ensure stable ordering and no duplicates.
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for m in models:
+        if not m:
+            continue
+        if m in seen:
+            continue
+        seen.add(m)
+        ordered.append(m)
+
+    # Keep `custom` first, then alphabetize the rest.
+    if "custom" in ordered:
+        ordered = ["custom"] + sorted([m for m in ordered if m != "custom"])
+    else:
+        ordered = sorted(ordered)
+
+    results = []
+    for model in ordered:
+        display = MODEL_DISPLAY_NAMES.get(model, model)
+        results.append({"value": model, "display": _sanitize_model_display(display)})
+    return results
+
 
 def get_available_providers():
     """Get a list of providers that have API keys configured"""
@@ -426,17 +560,28 @@ def litellm_api_request(model="gpt-4.1",
                        presence_penalty=0,
                        frequency_penalty=0,
                        max_tokens=300,
-                       logprobs=True):
+                       logprobs=False):
     
     if messages is None:
         messages = []
     
     try:
+        model = normalize_model_name(model)
         params = {
             "model": model,
             "messages": messages,
             "max_tokens": max_tokens
         }
+
+        # NOTE: Many providers have deprecated or never supported returning token logprobs.
+        # We no longer request, store, or return logprobs. This arg is kept only for
+        # backward compatibility with older call sites.
+        if logprobs:
+            warnings.warn(
+                "`logprobs` is deprecated/ignored (logprobs are no longer requested).",
+                category=DeprecationWarning,
+                stacklevel=2,
+            )
         
         if "gpt" in model or "o1" in model:
             # OpenAI stuff
@@ -444,8 +589,6 @@ def litellm_api_request(model="gpt-4.1",
             params["top_p"] = top_p
             params["presence_penalty"] = presence_penalty
             params["frequency_penalty"] = frequency_penalty
-            if logprobs and "o1" not in model:
-                params["logprobs"] = True
         elif "claude" in model:
             # Anthropic models don't support presence/frequency penalties
             # Anthropic API only allows temperature OR top_p, not both
@@ -510,22 +653,10 @@ def litellm_api_request(model="gpt-4.1",
         prompt_tokens = getattr(usage, 'prompt_tokens', 0) if usage else 0
         completion_tokens = getattr(usage, 'completion_tokens', 0) if usage else 0
         total_tokens = getattr(usage, 'total_tokens', 0) if usage else 0
-        
-        # This is trying to get logprobs. However, a lot of companies are deprecating this feature.
+
+        # Logprobs are no longer supported across many providers; keep an empty list
+        # to preserve the existing return signature.
         logprobs_list = []
-        try:
-            if hasattr(response, 'choices') and response.choices:
-                choice = response.choices[0]
-                if hasattr(choice, 'logprobs') and choice.logprobs:
-                    if hasattr(choice.logprobs, 'content') and choice.logprobs.content:
-                        logprobs_list = [
-                            getattr(content, 'logprob', 0) 
-                            for content in choice.logprobs.content 
-                            if hasattr(content, 'logprob')
-                        ]
-        except (AttributeError, IndexError, TypeError):
-            # If we can't get probability scores, just use empty list
-            logprobs_list = []
         
         # Get the AI's response text safely
         try:
@@ -572,7 +703,7 @@ class API_Call():
         self._setup_litellm()
         
         if agent is None:
-            self.agent_data = load_agent("agents/default.json")
+            self.agent_data = {}
         else:
             self.agent_data = load_agent(f"agents/{agent}.json")
     
@@ -712,9 +843,5 @@ class API_Call():
             with open("logs.txt", "w", encoding="utf-8") as file:
                 for i in conversation:
                     file.write(str(i) + "\n")
-
-        # Debuggin for logprobs stuff
-        if not logprobs_list and debug:
-            print("Logprobs are empty. Response:", response)
 
         return conversation, prompt_tokens, completion_tokens, total_tokens, logprobs_list, actual_model

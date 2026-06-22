@@ -1,0 +1,29 @@
+{
+    "post_survey_responses": [
+        {
+            "username": "test_167298",
+            "password": "castle",
+            "agent_name": "agent_2",
+            "user_id": 2,
+            "survey_start_timestamp": "2026-06-19 19:13:44.507193",
+            "survey_end_timestamp": "2026-06-19 19:13:47.918434",
+            "survey_completed": "yes",
+            "interaction_type": "post_interaction_survey",
+            "post_age": "44",
+            "post_gender": "male"
+        },
+        {
+            "username": "tutrial_8",
+            "password": "agent_4",
+            "agent_name": "agent_4",
+            "user_id": 25,
+            "survey_start_timestamp": "2026-06-22 10:59:08.070376",
+            "survey_end_timestamp": "2026-06-22 10:59:19.661552",
+            "survey_completed": "yes",
+            "interaction_type": "post_interaction_survey",
+            "post_i_enjoy_using_technology": "1",
+            "post_i_feel_comfortable_sharing_my_opinions_online": "4",
+            "post_please_rate_using_the_slider": "2"
+        }
+    ]
+}

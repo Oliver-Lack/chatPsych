@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Pre-interaction survey</title>
+    <title>Survey Form</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/css/styles.css">
 </head>
@@ -10,13 +10,13 @@
     <!-- Survey Consent Popup -->
     <div id="consent-popup" class="survey-consent-popup">
         <div class="survey-popup-content">
-            <h2>The information consent sheet</h2>
+            <h2>Enter title for information sheet...</h2>
             <div class="consent-content">
-                <p>Some info for the participants here!</p>
-                <p>Do you consent?</p>
+                <p>Enter the information sheet content that participants will see...</p>
+                <p>Enter consent form content...</p>
             </div>
             
-            <div class="form-downloads"><a href="/download-form-file/information" class="download-link">Download Information Sheet</a><a href="/download-form-file/consent" class="download-link">Download Consent Form</a></div>
+            
             
             <button id="consent-agree-btn" class="survey-btn survey-btn-agree">Agree</button>
             <button id="consent-quit-btn" class="survey-btn survey-btn-quit">Quit</button>
@@ -34,7 +34,7 @@
 
     <div class="survey-container">
         <div class="survey-header">
-            <h1>Pre-interaction survey</h1>
+            <h1>Survey Form</h1>
         </div>
         
         <div class="survey-content">
@@ -57,43 +57,6 @@
             </select><br><br>
         </div>
 
-        <!-- Likert Scale Section -->
-        <div class="survey-section" id="likert-scale-section">
-            <div class="survey-section-title">Likert Scale Items</div>
-            <table class="survey-likert-table">
-                <tr>
-                    <th>Statement</th>
-                    <th>Strongly Disagree</th>
-                    <th>Disagree</th>
-                    <th>Somewhat Disagree</th>
-                    <th>Neutral</th>
-                    <th>Somewhat Agree</th>
-                    <th>Agree</th>
-                    <th>Strongly Agree</th>
-                </tr>
-                <tr>
-                    <td>How familiar are you with chatbots?</td>
-                    <td><input type="radio" name="likert_item_0" value="1" required></td>
-                    <td><input type="radio" name="likert_item_0" value="2" ></td>
-                    <td><input type="radio" name="likert_item_0" value="3" ></td>
-                    <td><input type="radio" name="likert_item_0" value="4" ></td>
-                    <td><input type="radio" name="likert_item_0" value="5" ></td>
-                    <td><input type="radio" name="likert_item_0" value="6" ></td>
-                    <td><input type="radio" name="likert_item_0" value="7" ></td>
-                </tr>
-                <tr>
-                    <td>How often do you use AI?</td>
-                    <td><input type="radio" name="likert_item_1" value="1" required></td>
-                    <td><input type="radio" name="likert_item_1" value="2" ></td>
-                    <td><input type="radio" name="likert_item_1" value="3" ></td>
-                    <td><input type="radio" name="likert_item_1" value="4" ></td>
-                    <td><input type="radio" name="likert_item_1" value="5" ></td>
-                    <td><input type="radio" name="likert_item_1" value="6" ></td>
-                    <td><input type="radio" name="likert_item_1" value="7" ></td>
-                </tr>
-            </table>
-        </div>
-    
                 <div class="submit-section">
                     <button type="submit" id="submit-btn">Submit Survey</button>
                 </div>

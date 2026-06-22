@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadTimerSettings();
     loadUrlSettings();
     loadBrandingSettings();
+    loadInterfaceStyle();
+    loadInterfaceImageConfig();
     loadPostChatPopupSettings();
     loadRandomisedPassword();
     checkUploadedFiles();
@@ -37,6 +39,172 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// Interface images (chat avatar, response loader, login avatar)
+function loadInterfaceImageConfig() {
+    fetch('/get-interface-image-config')
+        .then(response => response.json())
+        .then(data => {
+            renderInterfaceImageSelector(data);
+        })
+        .catch(error => {
+            console.error('Error loading interface image config:', error);
+            // Leave UI in loading state if the request fails.
+        });
+}
+
+function renderInterfaceImageSelector(data) {
+    if (!data || !data.settings || !data.options || !data.defaults) {
+        return;
+    }
+
+    const { settings, options, defaults } = data;
+
+    setText('current-chat-avatar-selection', formatSelectionLabel(settings.chat_avatar));
+    setText('current-response-loader-selection', formatSelectionLabel(settings.response_loader));
+    setText('current-login-avatar-selection', formatSelectionLabel(settings.login_avatar));
+
+    renderAssetGrid({
+        gridId: 'chat-avatar-asset-grid',
+        currentValue: settings.chat_avatar,
+        defaultAsset: defaults.chat_avatar,
+        options: options.chat_avatars,
+        settingKey: 'chat_avatar'
+    });
+
+    renderAssetGrid({
+        gridId: 'response-loader-asset-grid',
+        currentValue: settings.response_loader,
+        defaultAsset: defaults.response_loader,
+        options: options.loaders,
+        settingKey: 'response_loader'
+    });
+
+    renderAssetGrid({
+        gridId: 'login-avatar-asset-grid',
+        currentValue: settings.login_avatar,
+        defaultAsset: defaults.login_avatar,
+        options: options.login,
+        settingKey: 'login_avatar'
+    });
+}
+
+function setText(elementId, text) {
+    const el = document.getElementById(elementId);
+    if (el) {
+        el.textContent = text;
+    }
+}
+
+function formatSelectionLabel(value) {
+    if (!value || value === 'default') return 'Default';
+    if (value === 'none') return 'None';
+    return value;
+}
+
+function renderAssetGrid({ gridId, currentValue, defaultAsset, options, settingKey }) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+
+    grid.innerHTML = '';
+
+    // Default option
+    grid.appendChild(createAssetCard({
+        label: 'Default',
+        value: 'default',
+        mediaUrl: defaultAsset && defaultAsset.url,
+        mediaType: defaultAsset && defaultAsset.media_type,
+        active: (currentValue === 'default' || !currentValue),
+        onClick: () => updateInterfaceImageSetting(settingKey, 'default')
+    }));
+
+    // None option
+    grid.appendChild(createAssetCard({
+        label: 'None',
+        value: 'none',
+        mediaUrl: null,
+        mediaType: null,
+        active: currentValue === 'none',
+        onClick: () => updateInterfaceImageSetting(settingKey, 'none'),
+        isNone: true
+    }));
+
+    // Custom options
+    (options || []).forEach(opt => {
+        grid.appendChild(createAssetCard({
+            label: opt.filename,
+            value: opt.filename,
+            mediaUrl: opt.url,
+            mediaType: opt.media_type,
+            active: currentValue === opt.filename,
+            onClick: () => updateInterfaceImageSetting(settingKey, opt.filename)
+        }));
+    });
+}
+
+function createAssetCard({ label, value, mediaUrl, mediaType, active, onClick, isNone }) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `asset-card${active ? ' active' : ''}`;
+    card.dataset.value = value;
+    card.addEventListener('click', onClick);
+
+    const preview = document.createElement('div');
+    preview.className = 'asset-preview';
+
+    if (isNone) {
+        const noneLabel = document.createElement('div');
+        noneLabel.className = 'asset-none';
+        noneLabel.textContent = 'No image';
+        preview.appendChild(noneLabel);
+    } else if (mediaUrl && mediaType === 'mp4') {
+        const video = document.createElement('video');
+        video.src = mediaUrl;
+        video.muted = true;
+        video.autoplay = true;
+        video.loop = true;
+        video.playsInline = true;
+        preview.appendChild(video);
+    } else if (mediaUrl) {
+        const img = document.createElement('img');
+        img.src = mediaUrl;
+        img.alt = label;
+        preview.appendChild(img);
+    }
+
+    const caption = document.createElement('div');
+    caption.className = 'asset-caption';
+    caption.textContent = label;
+
+    card.appendChild(preview);
+    card.appendChild(caption);
+    return card;
+}
+
+function updateInterfaceImageSetting(settingKey, value) {
+    fetch('/update-interface-image-settings', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ [settingKey]: value })
+    })
+        .then(response => response.json().then(data => ({ ok: response.ok, data })))
+        .then(({ ok, data }) => {
+            if (!ok || !data.success) {
+                alert('Error updating image setting: ' + (data.error || 'Unknown error'));
+                loadInterfaceImageConfig();
+                return;
+            }
+            // Refresh full config so grids re-render with correct active state.
+            loadInterfaceImageConfig();
+        })
+        .catch(error => {
+            console.error('Error updating interface image setting:', error);
+            alert('Error updating image setting');
+            loadInterfaceImageConfig();
+        });
+}
 
 function loadAvailableModels() {
     fetch('/get-available-models')
@@ -73,7 +241,7 @@ function loadAvailableModels() {
                     agentModelDropdown.appendChild(option);
                 });
                 
-                // Default for dropdown is gpt-5.2 (latest)
+                // Default for dropdown is gpt-5.2
                 if (agentModelDropdown.querySelector('option[value="gpt-5.2"]')) {
                     agentModelDropdown.value = 'gpt-5.2';
                 }
@@ -283,6 +451,16 @@ function createJsonFile() {
     const data = new FormData(form);
     const filename = data.get('json-filename').trim();
 
+    const selectedModel = data.get('model');
+    let resolvedModel = selectedModel;
+    if (selectedModel === 'custom') {
+        resolvedModel = (data.get('custom-model') || '').trim();
+        if (!resolvedModel) {
+            alert('Please enter a custom model name');
+            return;
+        }
+    }
+
     if (!filename) {
         alert('Please enter a file name');
         return;
@@ -291,7 +469,7 @@ function createJsonFile() {
     const jsonData = {
         "filename": filename,
         "PrePrompt": data.get('PrePrompt'),
-        "model": data.get('model'),
+        "model": resolvedModel,
         "temperature": parseFloat(data.get('temperature')),
         "top_p": parseFloat(data.get('top_p')),
         "n": parseInt(data.get('n')),
@@ -339,12 +517,25 @@ function selectAPI(apiName) {
 
 function showForm(formId) {
     const forms = document.querySelectorAll('main');
-    forms.forEach(form => form.style.display = 'none');
-    document.getElementById(formId).style.display = 'block';
+    // Some dashboard sections use CSS `display: ... !important` for layout.
+    // Use an inline `!important` here so inactive fixed panels don't stack behind the active one.
+    forms.forEach(form => form.style.setProperty('display', 'none', 'important'));
+    const activeForm = document.getElementById(formId);
+    if (!activeForm) return;
+
+    const displayMode = formId === 'about' ? 'grid' : 'block';
+    activeForm.style.setProperty('display', displayMode, 'important');
     localStorage.setItem('activeForm', formId);
     const buttons = document.querySelectorAll('.researcher-sidebar-content');
-    buttons.forEach(button => button.classList.remove('active-button'));
-    document.querySelector(`button[onclick="showForm('${formId}')"]`).classList.add('active-button');
+    buttons.forEach(button => {
+        button.classList.remove('active-button');
+        button.removeAttribute('aria-current');
+    });
+    const activeButton = document.querySelector(`button[onclick="showForm('${formId}')"]`);
+    if (activeButton) {
+        activeButton.classList.add('active-button');
+        activeButton.setAttribute('aria-current', 'page');
+    }
     
     // Auto-load saved configurations when accessing survey sections
     if (formId === 'pre-interaction-survey') {
@@ -361,10 +552,12 @@ function showForm(formId) {
 
 async function listJsonFiles() {
     try {
+        const fileList = document.getElementById('file-list');
+        if (!fileList) return;
+
         const response = await fetch('/list-json-files');
         const files = await response.json();
         files.sort();
-        const fileList = document.getElementById('file-list');
         fileList.innerHTML = '';
 
         files.forEach(filename => {
@@ -963,6 +1156,16 @@ function createAgentAndPassword() {
     const filename = data.get('json-filename').trim();
     const password = data.get('agent-password').trim();
 
+    const selectedModel = data.get('model');
+    let resolvedModel = selectedModel;
+    if (selectedModel === 'custom') {
+        resolvedModel = (data.get('custom-model') || '').trim();
+        if (!resolvedModel) {
+            showCreationFeedback('Please enter a custom model name', 'error');
+            return;
+        }
+    }
+
     if (!filename) {
         showCreationFeedback('Please enter an agent name', 'error');
         return;
@@ -973,7 +1176,7 @@ function createAgentAndPassword() {
         return;
     }
 
-    if (!data.get('model')) {
+    if (!selectedModel) {
         showCreationFeedback('Please select a model', 'error');
         return;
     }
@@ -981,7 +1184,7 @@ function createAgentAndPassword() {
     const jsonData = {
         "filename": filename,
         "PrePrompt": data.get('PrePrompt'),
-        "model": data.get('model'),
+        "model": resolvedModel,
         "temperature": parseFloat(data.get('temperature')),
         "top_p": parseFloat(data.get('top_p')),
         "n": parseInt(data.get('n')),
@@ -2560,23 +2763,17 @@ function loadSurveyConfiguration(showFeedbackMessage = false) {
 }
 
 function checkUploadedFiles() {
-    // Check for info file
-    fetch('/download-form-file/information', { method: 'HEAD' })
-    .then(response => {
-        if (response.ok) {
+    fetch('/form-file-status')
+    .then(response => response.json())
+    .then(status => {
+        if (status.information) {
             document.getElementById('information-file-status').innerHTML = 
-                '<span class="file-status success">✓ Information sheet uploaded</span>';
+                '<span class="file-status success">Information sheet uploaded</span>';
         }
-    })
-    .catch(() => {
-    });
-    
-    // Check for consent file
-    fetch('/download-form-file/consent', { method: 'HEAD' })
-    .then(response => {
-        if (response.ok) {
+
+        if (status.consent) {
             document.getElementById('consent-file-status').innerHTML = 
-                '<span class="file-status success">✓ Consent form uploaded</span>';
+                '<span class="file-status success">Consent form uploaded</span>';
         }
     })
     .catch(() => {
@@ -3447,20 +3644,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Optional: Send enabled state to Flask
 function updateSurveyEnabledState(enabled) {
-    fetch('/update-survey-enabled', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ enabled: enabled })
-    })
-    .then(response => response.json())
-    .then(data => {
-        console.log('Survey enabled state updated:', data);
-    })
-    .catch(error => {
-        console.error('Error updating survey enabled state:', error);
-    });
+    localStorage.setItem('surveyEnabled', enabled ? 'true' : 'false');
 }
 
 // POST-INTERACTION SURVEY
@@ -3719,6 +3903,8 @@ function collectPostSurveyConfiguration() {
         },
         sections: {}
     };
+
+    const usedColumnLabels = new Set();
     
     console.log('Collected basic config:', config);
     
@@ -3922,7 +4108,7 @@ function collectPostSurveyConfiguration() {
         } else if (sectionType === 'slider') {
             const questionInput = sectionElement.querySelector('.section-question');
             const requiredCheckbox = sectionElement.querySelector('.section-required');
-            const urlInput = sectionElement.querySelector('.video-url-section input[type="url"]');
+            const columnLabelInput = sectionElement.querySelector('.section-column-label');
             const sliderTypeRadio = sectionElement.querySelector(`input[name="slider-type-${sectionId}"]:checked`);
             const sliderType = sliderTypeRadio ? sliderTypeRadio.value : 'labels';
 
@@ -4392,6 +4578,63 @@ function setDefaultBrandingSettings() {
     document.getElementById('current-login-title').textContent = 'Artificial Intelligence Gateway';
     document.getElementById('current-login-footer').textContent = 'chatPsych / Powered by / The Australian Institute for Machine Learning';
     document.getElementById('current-chat-header').textContent = 'Australian Institute for Machine Learning / chatPsych';
+}
+
+function loadInterfaceStyle() {
+    fetch('/get-interface-style')
+        .then(response => response.json())
+        .then(data => {
+            setActiveInterfaceStyle(data.style || 'default', data.label || 'Default');
+        })
+        .catch(error => {
+            console.error('Error loading interface style:', error);
+            setActiveInterfaceStyle('default', 'Default');
+        });
+}
+
+function setActiveInterfaceStyle(style, label) {
+    const currentStyleDisplay = document.getElementById('current-interface-style');
+    if (currentStyleDisplay) {
+        currentStyleDisplay.textContent = label;
+    }
+
+    const stylePreview = document.getElementById('interface-style-preview');
+    if (stylePreview) {
+        stylePreview.className = `interface-style-preview preview-${style}`;
+    }
+
+    const styleButtons = document.querySelectorAll('.style-option-button');
+    styleButtons.forEach(button => {
+        button.classList.toggle('active', button.dataset.style === style);
+    });
+}
+
+function updateInterfaceStyle(style) {
+    const selectedButton = document.querySelector(`.style-option-button[data-style="${style}"]`);
+    const selectedLabel = selectedButton ? selectedButton.textContent : style;
+    setActiveInterfaceStyle(style, selectedLabel);
+
+    fetch('/update-interface-style', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ style })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            setActiveInterfaceStyle(data.style, data.label);
+        } else {
+            alert('Error updating interface style: ' + data.error);
+            loadInterfaceStyle();
+        }
+    })
+    .catch(error => {
+        console.error('Error updating interface style:', error);
+        alert('Error updating interface style');
+        loadInterfaceStyle();
+    });
 }
 
 function updateBrandingSettings() {

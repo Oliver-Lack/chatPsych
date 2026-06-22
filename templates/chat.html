@@ -4,13 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chat</title>
-    <link rel="icon" type="image/x-icon" href="/static/images/IA.ico">
+    <link rel="icon" type="image/x-icon" href="/static/images/misc/IA.ico">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" charset="UTF-8">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/styles/default.min.css" charset="UTF-8">
 </head>
-<body>
+<body class="{{ interface_style_class }}">
     <header class="header">
-        <img src="{{ url_for('static', filename='images/sphere_chat_1.gif') }}" alt="AI" class="sphere hidden">        
+        {% if chat_avatar_mode == 'none' or not chat_avatar_url %}
+            <div class="sphere hidden" aria-hidden="true"></div>
+        {% else %}
+            {% if chat_avatar_media_type == 'mp4' %}
+                <video class="sphere hidden" autoplay loop muted playsinline>
+                    <source src="{{ chat_avatar_url }}" type="video/mp4">
+                </video>
+            {% else %}
+                <img src="{{ chat_avatar_url }}" alt="AI" class="sphere hidden">
+            {% endif %}
+        {% endif %}
         <div class="website-name">
             <h1>{{ chat_header_line1|safe }}<br>{{ chat_header_line2 }}</h1>
         </div>
@@ -74,6 +84,9 @@
             <button id="post-chat-button2" class="popup-button">Feedback to the AI that it is useful --This system will then be permenantly deleted--</button>
         </div>
     </div>
+    <script>
+        window.CHAT_RESPONSE_LOADER = {{ response_loader_asset|tojson }};
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.2.0/highlight.min.js" charset="UTF-8"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" charset="UTF-8"></script>
     <script src="{{ url_for('static', filename='js/chat.js') }}" charset="UTF-8"></script>

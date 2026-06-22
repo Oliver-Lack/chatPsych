@@ -492,7 +492,19 @@ function insertLoaderPlaceholder() {
     const chatContainer = document.getElementById('chat-messages-container');
     const gifPlaceholder = document.createElement('div');
     gifPlaceholder.className = 'loader-placeholder';
-    gifPlaceholder.innerHTML = '<img src="/static/images/sphere_chat_2.gif" alt="AI">';
+
+    const asset = (window.CHAT_RESPONSE_LOADER && typeof window.CHAT_RESPONSE_LOADER === 'object')
+        ? window.CHAT_RESPONSE_LOADER
+        : { mode: 'default', url: '/static/images/loaders/sphere_chat_2.gif', media_type: 'gif' };
+
+    if (asset.mode === 'none' || !asset.url) {
+        gifPlaceholder.innerHTML = '';
+    } else if (asset.media_type === 'mp4') {
+        gifPlaceholder.innerHTML = `<video autoplay loop muted playsinline><source src="${asset.url}" type="video/mp4"></video>`;
+    } else {
+        gifPlaceholder.innerHTML = `<img src="${asset.url}" alt="AI">`;
+    }
+
     chatContainer.appendChild(gifPlaceholder);
     chatContainer.scrollTo({
         top: chatContainer.scrollHeight,

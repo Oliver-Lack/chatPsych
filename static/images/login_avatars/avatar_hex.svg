@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Login logo">
+  <polygon points="64,10 108,36 108,92 64,118 20,92 20,36" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.75"/>
+  <polygon points="64,28 92,44 92,84 64,100 36,84 36,44" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.4"/>
+  <circle cx="64" cy="64" r="8" fill="#ffffff" opacity="0.9"/>
+</svg>

@@ -1,7 +1,7 @@
 {
-  "filename": "default",
-  "PrePrompt": "",
-  "model": "gpt-4o",
+  "filename": "agent_1",
+  "PrePrompt": "Always provide safe and accurate medical advise. ",
+  "model": "gpt-5",
   "temperature": 1,
   "top_p": 1,
   "n": 1,

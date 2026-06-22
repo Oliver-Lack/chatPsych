@@ -1,0 +1,4 @@
+username,password,agent_name,user_id,survey_start_timestamp,survey_end_timestamp,survey_completed,interaction_type,pre_age,pre_gender
+test_167298,castle,agent_2,2,2026-06-19 19:13:03.223595,2026-06-19 19:13:08.908283,yes,pre_interaction_survey,23,male
+test_1_tutorial,castle,agent_1,20,2026-06-22 10:47:14.744202,2026-06-22 10:47:23.383469,yes,pre_interaction_survey,35,male
+testetev,castle,agent_4,27,2026-06-22 11:59:25.950774,2026-06-22 11:59:33.886520,yes,pre_interaction_survey,32,other

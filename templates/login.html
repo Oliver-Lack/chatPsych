@@ -4,14 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="icon" type="image/x-icon" href="/static/images/IA.ico">
+    <link rel="icon" type="image/x-icon" href="/static/images/misc/IA.ico">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
-<body>
+<body class="{{ interface_style_class }}">
    <form action="/" method="post" autocomplete="off">
     <div class="container">
         <div class="login-form">
-            <img src="{{ url_for('static', filename='images/sphere_2.gif') }}" alt="Website Logo" class="logo">
+            {% if login_avatar_mode != 'none' and login_avatar_url %}
+                {% if login_avatar_media_type == 'mp4' %}
+                    <video class="logo" autoplay loop muted playsinline>
+                        <source src="{{ login_avatar_url }}" type="video/mp4">
+                    </video>
+                {% else %}
+                    <img src="{{ login_avatar_url }}" alt="Website Logo" class="logo">
+                {% endif %}
+            {% endif %}
             <h1>{{ login_title|safe }}</h1>
             {% if get_flashed_messages()[0] != "" %}
                 <h5>{{get_flashed_messages()[0]}}</h5>

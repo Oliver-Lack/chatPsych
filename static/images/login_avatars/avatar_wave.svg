@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Login logo">
+  <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85">
+    <path d="M16 50c12-18 28-18 40 0s28 18 40 0 28-18 40 0" />
+    <path d="M16 78c12-18 28-18 40 0s28 18 40 0 28-18 40 0" opacity="0.55" />
+  </g>
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.22"/>
+</svg>

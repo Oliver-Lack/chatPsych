@@ -1,0 +1,40 @@
+{
+    "pre_survey_responses": [
+        {
+            "username": "test_167298",
+            "password": "castle",
+            "agent_name": "agent_2",
+            "user_id": 2,
+            "survey_start_timestamp": "2026-06-19 19:13:03.223595",
+            "survey_end_timestamp": "2026-06-19 19:13:08.908283",
+            "survey_completed": "yes",
+            "interaction_type": "pre_interaction_survey",
+            "pre_age": "23",
+            "pre_gender": "male"
+        },
+        {
+            "username": "test_1_tutorial",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 20,
+            "survey_start_timestamp": "2026-06-22 10:47:14.744202",
+            "survey_end_timestamp": "2026-06-22 10:47:23.383469",
+            "survey_completed": "yes",
+            "interaction_type": "pre_interaction_survey",
+            "pre_age": "35",
+            "pre_gender": "male"
+        },
+        {
+            "username": "testetev",
+            "password": "castle",
+            "agent_name": "agent_4",
+            "user_id": 27,
+            "survey_start_timestamp": "2026-06-22 11:59:25.950774",
+            "survey_end_timestamp": "2026-06-22 11:59:33.886520",
+            "survey_completed": "yes",
+            "interaction_type": "pre_interaction_survey",
+            "pre_age": "32",
+            "pre_gender": "other"
+        }
+    ]
+}

@@ -1,0 +1,76 @@
+{
+    "popup_responses": [
+        {
+            "timestamp": "2026-06-19 19:13:43.523745",
+            "username": "test_167298",
+            "password": "castle",
+            "agent_name": "agent_2",
+            "user_id": 2,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is worthless --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-19 19:14:29.355346",
+            "username": "test_2",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 3,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is worthless --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-19 19:14:58.509155",
+            "username": "ttt",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 4,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is worthless --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-19 19:15:23.670433",
+            "username": "bhuvj",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 6,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is worthless --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-19 19:15:51.236354",
+            "username": "hhhh",
+            "password": "castle",
+            "agent_name": "agent_2",
+            "user_id": 7,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is useful --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-19 19:26:50.173115",
+            "username": "hellhello",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 8,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is useful --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-22 10:20:35.524943",
+            "username": "test",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 10,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is useful --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-22 10:59:06.545159",
+            "username": "tutrial_8",
+            "password": "agent_4",
+            "agent_name": "agent_4",
+            "user_id": 25,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Feedback to the AI that it is useful --This system will then be permenantly deleted--"
+        }
+    ]
+}

@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research Dashboard</title>
-    <link rel="icon" type="image/x-icon" href="/static/images/IA.ico">
+    <link rel="icon" type="image/x-icon" href="/static/images/misc/IA.ico">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" charset="UTF-8">
 </head>
-<body>
+<body class="research-dashboard-page">
     <header class="header">
         <div class="Research-Dashboard-Header">
             <p>chatPsych</p>
@@ -15,18 +15,18 @@
         </div>
     </header>
     <div class="main-container">
-        <aside class="researcher-sidebar">
+        <aside class="researcher-sidebar" aria-label="Research dashboard navigation">
             <a href="{{ url_for('login') }}" class="special-back-button researcher-sidebar-content">Back to Login</a>
             <button class="researcher-sidebar-content" onclick="showForm('about')">About</button>
-            <button class="researcher-sidebar-content" onclick="showForm('branding')">Branding</button>
-            <button class="researcher-sidebar-content" onclick="showForm('timer-settings')">Timer</button>
-            <button class="researcher-sidebar-content" onclick="showForm('url-configuration')">Redirection Links</button>
-            <button class="researcher-sidebar-content" onclick="showForm('agent-creation')">Create Agent</button>
             <button class="researcher-sidebar-content" onclick="showForm('pre-interaction-survey')">Pre-Interaction Survey</button>
             <button class="researcher-sidebar-content" onclick="showForm('post-interaction-survey')">Post-Interaction Survey</button>
             <button class="researcher-sidebar-content" onclick="showForm('post-chat-popup')">Post-Chat Popup</button>
-            <button class="researcher-sidebar-content" onclick="showForm('review-passwords')">Randomised Condition Assignment</button>
-            <button class="researcher-sidebar-content" onclick="showForm('download-section')">Download Data</button>
+            <button class="researcher-sidebar-content" onclick="showForm('url-configuration')">Redirection Links</button>
+            <button class="researcher-sidebar-content" onclick="showForm('agent-creation')">Create Agent</button>
+            <button class="researcher-sidebar-content" onclick="showForm('review-passwords')">Agent Conditions & Login</button>
+            <button class="researcher-sidebar-content" onclick="showForm('timer-settings')">Timer</button>
+            <button class="researcher-sidebar-content" onclick="showForm('branding')">Aesthetics</button>
+            <button class="researcher-sidebar-content" onclick="showForm('download-section')">Data</button>
         </aside>
         <div class="right-container">
             <main id="about">
@@ -50,7 +50,7 @@
                         <a href="https://www.oliverlack.com" target="_blank">www.oliverlack.com</a>
                         </p>
             <a href="https://github.com/Oliver-Lack/chatPsych" target="_blank" rel="noopener noreferrer">
-                <img class="sphere_research_dashboard" src="static/images/sphere_3.gif" alt="chatPsych">
+                <img class="sphere_research_dashboard" src="{{ url_for('static', filename='images/misc/sphere_3.gif') }}" alt="chatPsych">
                     </a>            
                 </main>
             <main id="branding" class="branding-section">
@@ -114,6 +114,77 @@
                                     <div class="current-values">
                                         <div>Header: <span id="current-chat-header">Loading...</span></div>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interface Styles -->
+                        <div class="form-section">
+                            <h3>Styles</h3>
+                            <div class="style-selector" id="style-selector">
+                                <button type="button" class="style-option-button" data-style="default" onclick="updateInterfaceStyle('default')">Default</button>
+                                <button type="button" class="style-option-button" data-style="light" onclick="updateInterfaceStyle('light')">Light</button>
+                                <button type="button" class="style-option-button" data-style="openai" onclick="updateInterfaceStyle('openai')">OpenAI</button>
+                                <button type="button" class="style-option-button" data-style="anthropic" onclick="updateInterfaceStyle('anthropic')">Anthropic</button>
+                                <button type="button" class="style-option-button" data-style="eliza" onclick="updateInterfaceStyle('eliza')">Eliza Effect</button>
+                                <button type="button" class="style-option-button" data-style="old-skool" onclick="updateInterfaceStyle('old-skool')">Old Skool</button>
+                            </div>
+                            <small>Applies to the login page and chat interface. The current default remains active until changed.</small>
+                            <div class="current-style-display">
+                                Current Style: <span id="current-interface-style">Loading...</span>
+                            </div>
+                            <div class="interface-style-preview preview-default" id="interface-style-preview" aria-live="polite">
+                                <div class="style-preview-panel preview-login-panel">
+                                    <div class="preview-panel-title">Login</div>
+                                    <div class="preview-login-card">
+                                        <div class="preview-logo-mark"></div>
+                                        <div class="preview-login-title">Artificial Intelligence Gateway</div>
+                                        <div class="preview-input-line">Prolific_ID</div>
+                                        <div class="preview-input-line">Password</div>
+                                        <div class="preview-primary-button">Connect</div>
+                                    </div>
+                                    <div class="preview-footer-text">chatPsych</div>
+                                </div>
+                                <div class="style-preview-panel preview-chat-panel">
+                                    <div class="preview-panel-title">Chat</div>
+                                    <div class="preview-chat-shell">
+                                        <div class="preview-chat-sidebar">
+                                            <div class="preview-sidebar-button"></div>
+                                            <div class="preview-timer-ring">10:00</div>
+                                        </div>
+                                        <div class="preview-chat-main">
+                                            <div class="preview-chat-header">chatPsych</div>
+                                            <div class="preview-message preview-message-user">Hello, I am ready to begin.</div>
+                                            <div class="preview-message preview-message-ai">Great. Tell me what you notice first.</div>
+                                            <div class="preview-chat-input">Type your message here...</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interface Images -->
+                        <div class="form-section">
+                            <h3>Interface Images</h3>
+                            <small>Select the media used in the chat header, the AI response loader, and the login page. Defaults remain active until changed. GIF chat avatars selected here play at half speed in the chat header.</small>
+
+                            <div class="interface-image-config">
+                                <div class="image-setting-block">
+                                    <h4>Chat Avatar</h4>
+                                    <div class="current-style-display">Current Selection: <span id="current-chat-avatar-selection">Loading...</span></div>
+                                    <div id="chat-avatar-asset-grid" class="asset-grid" aria-label="Chat avatar selection"></div>
+                                </div>
+
+                                <div class="image-setting-block">
+                                    <h4>Response Loader</h4>
+                                    <div class="current-style-display">Current Selection: <span id="current-response-loader-selection">Loading...</span></div>
+                                    <div id="response-loader-asset-grid" class="asset-grid" aria-label="Response loader selection"></div>
+                                </div>
+
+                                <div class="image-setting-block">
+                                    <h4>Login Avatar</h4>
+                                    <div class="current-style-display">Current Selection: <span id="current-login-avatar-selection">Loading...</span></div>
+                                    <div id="login-avatar-asset-grid" class="asset-grid" aria-label="Login avatar selection"></div>
                                 </div>
                             </div>
                         </div>
@@ -358,17 +429,17 @@
                         <input type="text" id="survey-title" value="Survey Form" placeholder="Survey page title">
                     </div>
                     
-                    <div class="setting-group">
+                    <div class="setting-group checkbox-setting">
                         <input type="checkbox" id="show-progress" checked>
                         <label for="show-progress">Show Progress Indicator</label>
                     </div>
                     
-                    <div class="setting-group">
+                    <div class="setting-group checkbox-setting">
                         <input type="checkbox" id="randomize-sections">
                         <label for="randomize-sections">Randomize Section Order</label>
                     </div>
                     
-                    <div class="setting-group">
+                    <div class="setting-group checkbox-setting">
                         <input type="checkbox" id="randomize-items">
                         <label for="randomize-items">Randomize Item Order (within Likert and Free Text sections)</label>
                     </div>
@@ -457,17 +528,17 @@
                         <input type="text" id="post-survey-title" value="Post-Interaction Survey" placeholder="Survey page title">
                     </div>
                     
-                    <div class="setting-group">
+                    <div class="setting-group checkbox-setting">
                         <input type="checkbox" id="post-show-progress" checked>
                         <label for="post-show-progress">Show Progress Indicator</label>
                     </div>
                     
-                    <div class="setting-group">
+                    <div class="setting-group checkbox-setting">
                         <input type="checkbox" id="post-randomize-sections">
                         <label for="post-randomize-sections">Randomize Section Order</label>
                     </div>
                     
-                    <div class="setting-group">
+                    <div class="setting-group checkbox-setting">
                         <input type="checkbox" id="post-randomize-items">
                         <label for="post-randomize-items">Randomize Item Order (within Likert and Free Text sections)</label>
                     </div>
@@ -688,8 +759,10 @@
                             </div>
                         </div>
                         
-                        <button type="button" class="url-button" onclick="updateUrlSettings()">Update URL Settings</button>
-                        <button type="button" class="url-button secondary" onclick="resetUrlSettings()">Reset to Defaults</button>
+                        <div class="form-actions">
+                            <button type="button" class="url-button" onclick="updateUrlSettings()">Update URL Settings</button>
+                            <button type="button" class="url-button secondary" onclick="resetUrlSettings()">Reset to Defaults</button>
+                        </div>
                     </form>
                 </div>
             </main>
@@ -716,7 +789,9 @@
                             </div>
                         </div>
                         
-                        <button type="button" class="timer-button" onclick="updateTimerSettings()">Update Timer Settings</button>
+                        <div class="form-actions">
+                            <button type="button" class="timer-button" onclick="updateTimerSettings()">Update Timer Settings</button>
+                        </div>
                     </form>
                 </div>
             </main>
