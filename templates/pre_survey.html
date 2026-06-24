@@ -16,7 +16,7 @@
                 <p>Enter consent form content...</p>
             </div>
             
-            
+            <div class="form-downloads"><a href="/download-form-file/information" class="download-link">Download Information Sheet</a><a href="/download-form-file/consent" class="download-link">Download Consent Form</a></div>
             
             <button id="consent-agree-btn" class="survey-btn survey-btn-agree">Agree</button>
             <button id="consent-quit-btn" class="survey-btn survey-btn-quit">Quit</button>
@@ -57,6 +57,37 @@
             </select><br><br>
         </div>
 
+        <!-- Likert Scale Section -->
+        <div class="survey-section" id="likert-scale-section">
+            <div class="survey-section-title">Likert Scale Items</div>
+            <table class="survey-likert-table">
+                <tr>
+                    <th>Statement</th>
+                    <th>Never</th>
+                    <th>Rarely</th>
+                    <th>Sometimes</th>
+                    <th>Often</th>
+                    <th>Always</th>
+                </tr>
+                <tr>
+                    <td>I enjoy using technology.</td>
+                    <td><input type="radio" name="i_enjoy_using_technology" value="1" required></td>
+                    <td><input type="radio" name="i_enjoy_using_technology" value="2" ></td>
+                    <td><input type="radio" name="i_enjoy_using_technology" value="3" ></td>
+                    <td><input type="radio" name="i_enjoy_using_technology" value="4" ></td>
+                    <td><input type="radio" name="i_enjoy_using_technology" value="5" ></td>
+                </tr>
+                <tr>
+                    <td>I feel comfortable sharing my opinions online.</td>
+                    <td><input type="radio" name="i_feel_comfortable_sharing_my_opinions_online" value="1" required></td>
+                    <td><input type="radio" name="i_feel_comfortable_sharing_my_opinions_online" value="2" ></td>
+                    <td><input type="radio" name="i_feel_comfortable_sharing_my_opinions_online" value="3" ></td>
+                    <td><input type="radio" name="i_feel_comfortable_sharing_my_opinions_online" value="4" ></td>
+                    <td><input type="radio" name="i_feel_comfortable_sharing_my_opinions_online" value="5" ></td>
+                </tr>
+            </table>
+        </div>
+    
                 <div class="submit-section">
                     <button type="submit" id="submit-btn">Submit Survey</button>
                 </div>

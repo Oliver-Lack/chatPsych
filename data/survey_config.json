@@ -7,7 +7,7 @@
         "title": "Enter title for information sheet..."
     },
     "sections": {
-        "demographics-1782090890425": {
+        "demographics-1782114995495": {
             "enabled": true,
             "fields": {
                 "age": {
@@ -29,6 +29,23 @@
             },
             "title": "Demographics",
             "type": "demographics"
+        },
+        "likert-1782115135971": {
+            "enabled": true,
+            "items": [
+                {
+                    "column_label": "i_enjoy_using_technology",
+                    "text": "I enjoy using technology."
+                },
+                {
+                    "column_label": "i_feel_comfortable_sharing_my_opinions_online",
+                    "text": "I feel comfortable sharing my opinions online."
+                }
+            ],
+            "scaleLabels": "Never,Rarely,Sometimes,Often,Always",
+            "scaleType": "5-point-frequency",
+            "title": "Likert Scale Items",
+            "type": "likert"
         }
     },
     "settings": {
@@ -51,24 +68,7 @@
             "finish_button_text": "Finish"
         },
         "sections": {
-            "likert-1782090901532": {
-                "type": "likert",
-                "enabled": true,
-                "title": "Likert Scale Items",
-                "scaleType": "5-point-frequency",
-                "scaleLabels": "Never,Rarely,Sometimes,Often,Always",
-                "items": [
-                    {
-                        "text": "I enjoy using technology.",
-                        "column_label": "i_enjoy_using_technology"
-                    },
-                    {
-                        "text": "I feel comfortable sharing my opinions online.",
-                        "column_label": "i_feel_comfortable_sharing_my_opinions_online"
-                    }
-                ]
-            },
-            "slider-1782090911226": {
+            "slider-1782115153260": {
                 "type": "slider",
                 "enabled": true,
                 "title": "Rating Scale",
@@ -80,6 +80,17 @@
                 "right_label": "Strongly Agree",
                 "steps": 7,
                 "default_value": 4
+            },
+            "checkbox-1782115170005": {
+                "type": "checkbox",
+                "enabled": true,
+                "title": "Multiple Choice Selection",
+                "question": "Please select option 1.",
+                "options": [
+                    "Option 1",
+                    "Option 2"
+                ],
+                "column_label": "please_select_option_1"
             }
         }
     }

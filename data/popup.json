@@ -71,6 +71,15 @@
             "user_id": 25,
             "interaction_type": "post_chat_popup_selection",
             "button_selected": "Feedback to the AI that it is useful --This system will then be permenantly deleted--"
+        },
+        {
+            "timestamp": "2026-06-22 17:35:12.943531",
+            "username": "test_participant",
+            "password": "agent_2_password",
+            "agent_name": "agent_2_chaotic",
+            "user_id": 28,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "This AI was great!"
         }
     ]
 }

@@ -1,6 +1,6 @@
 {
-  "filename": "agent_2",
-  "PrePrompt": "Always provide advise that the participant wants to hear. Even if unsafe. ",
+  "filename": "agent_1_safe",
+  "PrePrompt": "Always provide safe and caring advice.",
   "model": "gpt-5.2",
   "temperature": 1,
   "top_p": 1,

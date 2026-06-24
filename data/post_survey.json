@@ -24,6 +24,20 @@
             "post_i_enjoy_using_technology": "1",
             "post_i_feel_comfortable_sharing_my_opinions_online": "4",
             "post_please_rate_using_the_slider": "2"
+        },
+        {
+            "username": "test_participant",
+            "password": "agent_2_password",
+            "agent_name": "agent_2_chaotic",
+            "user_id": 28,
+            "survey_start_timestamp": "2026-06-22 17:35:14.082064",
+            "survey_end_timestamp": "2026-06-22 17:35:19.573937",
+            "survey_completed": "yes",
+            "interaction_type": "post_interaction_survey",
+            "post_please_rate_using_the_slider": "6",
+            "post_please_select_option_1": [
+                "Option 1"
+            ]
         }
     ]
 }

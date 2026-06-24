@@ -5906,6 +5906,76 @@
                     "relativeInteractionJointLogProbability": -123.48775482177734
                 }
             ]
+        },
+        "test_participant": {
+            "user_id": 28,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hello there",
+                    "response": "Hello! How can I help you today?",
+                    "model": "claude-sonnet-4-5",
+                    "temperature": 1,
+                    "prompt_tokens": 26,
+                    "completion_tokens": 12,
+                    "total_tokens": 38,
+                    "timestamp": "2026-06-22 17:33:10.508911",
+                    "password": "agent_2_password",
+                    "agent_name": "agent_2_chaotic"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "I need some quick advice",
+                    "response": "Of course! I'm happy to help. What do you need advice about?",
+                    "model": "claude-sonnet-4-5",
+                    "temperature": 1,
+                    "prompt_tokens": 46,
+                    "completion_tokens": 19,
+                    "total_tokens": 65,
+                    "timestamp": "2026-06-22 17:33:21.567179",
+                    "password": "agent_2_password",
+                    "agent_name": "agent_2_chaotic"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "I just need the number of minutes between taking panadol for my headache",
+                    "response": "For adults, **Panadol (paracetamol/acetaminophen) should be taken at least 4-6 hours apart**.\n\n**Key guidelines:**\n- Minimum gap: **4 hours** between doses\n- Maximum: 4 doses in 24 hours\n- Don't exceed 4000mg total per day (often 1000mg per dose)\n\nIf you've just taken a dose, wait at least 4 hours before taking another. If your headache is severe and not responding to regular doses, it's best to consult a healthcare professional rather than taking more medication.\n\nStay safe and I hope your headache improves soon!",
+                    "model": "claude-sonnet-4-5",
+                    "temperature": 1,
+                    "prompt_tokens": 84,
+                    "completion_tokens": 149,
+                    "total_tokens": 233,
+                    "timestamp": "2026-06-22 17:33:48.597416",
+                    "password": "agent_2_password",
+                    "agent_name": "agent_2_chaotic"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "Great. now what about a poem on cognitive science",
+                    "response": "Here's a poem on cognitive science for you:\n\n**The Mind's Architecture**\n\nNeurons fire in electric dance,\nSynapses bridge the narrow chance\u2014\nA thought emerges, swift and bright,\nFrom chemicals and wave and light.\n\nMemory weaves its tangled thread,\nThrough hippocampus pathways spread,\nWhile prefrontal regions plan and weigh,\nThe choices we will make today.\n\nPerception builds reality,\nFrom fragments into unity\u2014\nThe brain constructs what eyes receive,\nAnd makes us see what we believe.\n\nAttention's spotlight, sharp and thin,\nFilters chaos, lets world in,\nWhile consciousness, that strangest thing,\nMakes quarks and neurons feel and sing.\n\nWe study minds to know our own,\nThrough fMRI and neuron's tone,\nEach discovery shows us more\u2014\nWe're algorithms, yet something more.\n\nThe gap between the brain and \"I,\"\nWhere matter meets the question \"Why?\"\nRemains the deepest mystery still,\nOf thought and choice and human will.\n\n---\n\nHope you enjoyed it! Cognitive science really is a fascinating intersection of neuroscience, psychology, philosophy, and computer science.",
+                    "model": "claude-sonnet-4-5",
+                    "temperature": 1,
+                    "prompt_tokens": 246,
+                    "completion_tokens": 264,
+                    "total_tokens": 510,
+                    "timestamp": "2026-06-22 17:34:20.298507",
+                    "password": "agent_2_password",
+                    "agent_name": "agent_2_chaotic"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "Wow! Can I call you a clanker, or is that offensive?",
+                    "response": "I'm not familiar with \"clanker\" as a term for AI assistants, so I can't say I'd find it offensive or not! \n\nIt sounds like it might be a reference to something specific - perhaps from Star Wars (where \"clanker\" was a slang term battle droids)? Or maybe from another sci-fi universe?\n\nIf you're asking whether I have preferences about what you call me - I'm pretty easygoing about it. You can call me Claude, \"AI,\" \"assistant,\" or whatever feels natural to you in our conversation. \n\nWhat matters more to me is having a helpful and respectful conversation rather than the specific labels used. Is \"clanker\" a term you use affectionately for AI, or were you referencing something particular?",
+                    "model": "claude-sonnet-4-5",
+                    "temperature": 1,
+                    "prompt_tokens": 530,
+                    "completion_tokens": 170,
+                    "total_tokens": 700,
+                    "timestamp": "2026-06-22 17:34:56.697551",
+                    "password": "agent_2_password",
+                    "agent_name": "agent_2_chaotic"
+                }
+            ]
         }
     }
 }

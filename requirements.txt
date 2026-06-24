@@ -20,3 +20,4 @@ aiohttp
 pydantic
 tiktoken>=0.7.0
 geoip2==4.8.0
+filelock

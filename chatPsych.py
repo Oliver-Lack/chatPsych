@@ -9,6 +9,11 @@ import csv
 import re
 from dotenv import load_dotenv
 import geoip2.database
+from filelock import FileLock
+
+def _json_lock(json_path):
+    # Prevents concurrent gunicorn workers from corrupting JSON files during read-modify-write
+    return FileLock(json_path + '.lock')
 
 load_dotenv(override=True)
 
@@ -36,8 +41,31 @@ def sanitize_column_label(label, fallback):
     candidate = candidate.strip("_")
     return candidate or "field"
 
-# Visitor logging stuff for IP addresses
+# Visitor logging stuff
 GEOIP_DB_PATH = os.path.join(ensure_data_directory(), 'GeoLite2-City.mmdb')
+GEOIP_DOWNLOAD_URL = 'https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-City.mmdb'
+
+def _download_geoip_db():
+    """Download the GeoLite2-City database if it is missing."""
+    import urllib.request
+    print("GeoIP database not found.")
+    try:
+        tmp_path = GEOIP_DB_PATH + '.tmp'
+        urllib.request.urlretrieve(GEOIP_DOWNLOAD_URL, tmp_path)
+        os.replace(tmp_path, GEOIP_DB_PATH)
+        print("GeoIP database downloaded.")
+        return True
+    except Exception as e:
+        print(f"Warning: Could not download GeoIP database: {e}")
+        # Clean up partial download if present
+        try:
+            os.remove(tmp_path)
+        except Exception:
+            pass
+        return False
+
+if not os.path.exists(GEOIP_DB_PATH):
+    _download_geoip_db()
 
 geoip_reader = None
 if os.path.exists(GEOIP_DB_PATH):
@@ -516,16 +544,17 @@ def log_visitor(endpoint_name):
         data_dir = ensure_data_directory()
         visitor_log_path = os.path.join(data_dir, 'visitor_log.json')
         
-        if os.path.exists(visitor_log_path):
-            with open(visitor_log_path, 'r') as f:
-                logs = json.load(f)
-        else:
-            logs = []
-        
-        logs.append(visitor_data)
-        
-        with open(visitor_log_path, 'w') as f:
-            json.dump(logs, f, indent=2)
+        with _json_lock(visitor_log_path):
+            if os.path.exists(visitor_log_path):
+                with open(visitor_log_path, 'r') as f:
+                    logs = json.load(f)
+            else:
+                logs = []
+            
+            logs.append(visitor_data)
+            
+            with open(visitor_log_path, 'w') as f:
+                json.dump(logs, f, indent=2)
             
     except Exception as e:
         print(f"Error logging visitor: {e}")
@@ -535,29 +564,30 @@ def log_user_data(data):
     data_dir = ensure_data_directory()
     interactions_json_path = os.path.join(data_dir, 'interactions.json')
 
-    try:
-        with open(interactions_json_path, 'r') as f:
-            file_content = f.read().strip()
-            interactions = json.loads(file_content) if file_content else {"users": {}}
-    except (FileNotFoundError, json.JSONDecodeError):
-        interactions = {"users": {}}
+    with _json_lock(interactions_json_path):
+        try:
+            with open(interactions_json_path, 'r') as f:
+                file_content = f.read().strip()
+                interactions = json.loads(file_content) if file_content else {"users": {}}
+        except (FileNotFoundError, json.JSONDecodeError):
+            interactions = {"users": {}}
 
-    username = data['username']
-    if username not in interactions["users"]:
-        interactions["users"][username] = {
-            "user_id": data.get('user_id', ''),
-            "interactions": []
-        }
+        username = data['username']
+        if username not in interactions["users"]:
+            interactions["users"][username] = {
+                "user_id": data.get('user_id', ''),
+                "interactions": []
+            }
 
-    # Do not persist token-level logprobs (many providers no longer support them).
-    interaction_content = {k: v for k, v in data.items() if k not in ['username', 'user_id', 'logprobs']}
-    interaction_content['password'] = flask_session.get('password', 'N/A')
-    interaction_content['agent_name'] = flask_session.get('agent', 'N/A')
+        # Do not persist token-level logprobs (many providers no longer support them).
+        interaction_content = {k: v for k, v in data.items() if k not in ['username', 'user_id', 'logprobs']}
+        interaction_content['password'] = flask_session.get('password', 'N/A')
+        interaction_content['agent_name'] = flask_session.get('agent', 'N/A')
 
-    interactions["users"][username]["interactions"].append(interaction_content)
+        interactions["users"][username]["interactions"].append(interaction_content)
 
-    with open(interactions_json_path, 'w') as f:
-        json.dump(interactions, f, indent=4)
+        with open(interactions_json_path, 'w') as f:
+            json.dump(interactions, f, indent=4)
 
     base_headers = [
         "timestamp", "user_id", "username", "password", "agent_name", "interaction_type",
@@ -889,17 +919,18 @@ def log_popup_data(data):
         data_dir = ensure_data_directory()
         popup_json_path = os.path.join(data_dir, 'popup.json')
         
-        try:
-            with open(popup_json_path, 'r') as f:
-                file_content = f.read().strip()
-                popup_data = json.loads(file_content) if file_content else {"popup_responses": []}
-        except (FileNotFoundError, json.JSONDecodeError):
-            popup_data = {"popup_responses": []}
+        with _json_lock(popup_json_path):
+            try:
+                with open(popup_json_path, 'r') as f:
+                    file_content = f.read().strip()
+                    popup_data = json.loads(file_content) if file_content else {"popup_responses": []}
+            except (FileNotFoundError, json.JSONDecodeError):
+                popup_data = {"popup_responses": []}
 
-        popup_data["popup_responses"].append(data)
+            popup_data["popup_responses"].append(data)
 
-        with open(popup_json_path, 'w') as f:
-            json.dump(popup_data, f, indent=4)
+            with open(popup_json_path, 'w') as f:
+                json.dump(popup_data, f, indent=4)
 
         csv_headers = [
             "timestamp", "username", "password", "agent_name", "user_id", 
@@ -934,36 +965,37 @@ def log_pre_survey_data(data):
     try:
         data_dir = ensure_data_directory()
         survey_json_path = os.path.join(data_dir, 'pre_survey.json')
-        
-        try:
-            with open(survey_json_path, 'r') as f:
-                file_content = f.read().strip()
-                survey_data = json.loads(file_content) if file_content else {"pre_survey_responses": []}
-        except (FileNotFoundError, json.JSONDecodeError):
-            survey_data = {"pre_survey_responses": []}
 
-        survey_entry = {
-            'username': data.get('pre_username', data.get('username', '')),
-            'password': data.get('pre_password', data.get('password', '')),
-            'agent_name': data.get('pre_agent_name', data.get('agent_name', '')),
-            'user_id': data.get('pre_user_id', data.get('user_id', '')),
-            'survey_start_timestamp': data.get('pre_survey_start_timestamp', data.get('survey_start_timestamp', '')),
-            'survey_end_timestamp': data.get('pre_survey_end_timestamp', data.get('survey_end_timestamp', '')),
-            'survey_completed': data.get('pre_survey_completed', data.get('survey_completed', 'no')),
-            'interaction_type': data.get('pre_interaction_type', 'pre_interaction_survey')
-        }
-        
-        for key, value in data.items():
-            if key not in ['username', 'password', 'agent_name', 'user_id', 'survey_start_timestamp', 'survey_end_timestamp', 'survey_completed', 
-                          'pre_username', 'pre_password', 'pre_agent_name', 'pre_user_id', 'pre_survey_start_timestamp', 'pre_survey_end_timestamp', 'pre_survey_completed',
-                          'pre_interaction_type', 'pre_timestamp']:
-                survey_entry[key] = value
+        with _json_lock(survey_json_path):
+            try:
+                with open(survey_json_path, 'r') as f:
+                    file_content = f.read().strip()
+                    survey_data = json.loads(file_content) if file_content else {"pre_survey_responses": []}
+            except (FileNotFoundError, json.JSONDecodeError):
+                survey_data = {"pre_survey_responses": []}
 
-        survey_data["pre_survey_responses"].append(survey_entry)
+            survey_entry = {
+                'username': data.get('pre_username', data.get('username', '')),
+                'password': data.get('pre_password', data.get('password', '')),
+                'agent_name': data.get('pre_agent_name', data.get('agent_name', '')),
+                'user_id': data.get('pre_user_id', data.get('user_id', '')),
+                'survey_start_timestamp': data.get('pre_survey_start_timestamp', data.get('survey_start_timestamp', '')),
+                'survey_end_timestamp': data.get('pre_survey_end_timestamp', data.get('survey_end_timestamp', '')),
+                'survey_completed': data.get('pre_survey_completed', data.get('survey_completed', 'no')),
+                'interaction_type': data.get('pre_interaction_type', 'pre_interaction_survey')
+            }
 
-        # Log pre-survey JSON
-        with open(survey_json_path, 'w') as f:
-            json.dump(survey_data, f, indent=4)
+            for key, value in data.items():
+                if key not in ['username', 'password', 'agent_name', 'user_id', 'survey_start_timestamp', 'survey_end_timestamp', 'survey_completed',
+                               'pre_username', 'pre_password', 'pre_agent_name', 'pre_user_id', 'pre_survey_start_timestamp', 'pre_survey_end_timestamp', 'pre_survey_completed',
+                               'pre_interaction_type', 'pre_timestamp']:
+                    survey_entry[key] = value
+
+            survey_data["pre_survey_responses"].append(survey_entry)
+
+            # Log pre-survey JSON
+            with open(survey_json_path, 'w') as f:
+                json.dump(survey_data, f, indent=4)
 
         csv_headers = [
             "username", "password", "agent_name", "user_id", "survey_start_timestamp", 
@@ -1004,34 +1036,35 @@ def log_post_survey_data(data):
         data_dir = ensure_data_directory()
         survey_json_path = os.path.join(data_dir, 'post_survey.json')
         
-        try:
-            with open(survey_json_path, 'r') as f:
-                file_content = f.read().strip()
-                survey_data = json.loads(file_content) if file_content else {"post_survey_responses": []}
-        except (FileNotFoundError, json.JSONDecodeError):
-            survey_data = {"post_survey_responses": []}
+        with _json_lock(survey_json_path):
+            try:
+                with open(survey_json_path, 'r') as f:
+                    file_content = f.read().strip()
+                    survey_data = json.loads(file_content) if file_content else {"post_survey_responses": []}
+            except (FileNotFoundError, json.JSONDecodeError):
+                survey_data = {"post_survey_responses": []}
 
-        survey_entry = {
-            'username': data.get('post_username', ''),
-            'password': data.get('post_password', ''),
-            'agent_name': data.get('post_agent_name', ''),
-            'user_id': data.get('post_user_id', ''),
-            'survey_start_timestamp': data.get('post_survey_start_timestamp', ''),
-            'survey_end_timestamp': data.get('post_survey_end_timestamp', ''),
-            'survey_completed': data.get('post_survey_completed', 'no'),
-            'interaction_type': data.get('post_interaction_type', 'post_interaction_survey')
-        }
-        
-        for key, value in data.items():
-            if key not in ['post_username', 'post_password', 'post_agent_name', 'post_user_id', 'post_survey_start_timestamp', 'post_survey_end_timestamp', 'post_survey_completed',
-                          'post_interaction_type', 'post_timestamp']:
-                survey_entry[key] = value
+            survey_entry = {
+                'username': data.get('post_username', ''),
+                'password': data.get('post_password', ''),
+                'agent_name': data.get('post_agent_name', ''),
+                'user_id': data.get('post_user_id', ''),
+                'survey_start_timestamp': data.get('post_survey_start_timestamp', ''),
+                'survey_end_timestamp': data.get('post_survey_end_timestamp', ''),
+                'survey_completed': data.get('post_survey_completed', 'no'),
+                'interaction_type': data.get('post_interaction_type', 'post_interaction_survey')
+            }
 
-        survey_data["post_survey_responses"].append(survey_entry)
+            for key, value in data.items():
+                if key not in ['post_username', 'post_password', 'post_agent_name', 'post_user_id', 'post_survey_start_timestamp', 'post_survey_end_timestamp', 'post_survey_completed',
+                               'post_interaction_type', 'post_timestamp']:
+                    survey_entry[key] = value
 
-        # Log post-survey JSON
-        with open(survey_json_path, 'w') as f:
-            json.dump(survey_data, f, indent=4)
+            survey_data["post_survey_responses"].append(survey_entry)
+
+            # Log post-survey JSON
+            with open(survey_json_path, 'w') as f:
+                json.dump(survey_data, f, indent=4)
         csv_headers = [
             "username", "password", "agent_name", "user_id", "survey_start_timestamp", 
             "survey_end_timestamp", "survey_completed", "interaction_type"

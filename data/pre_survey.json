@@ -35,6 +35,20 @@
             "interaction_type": "pre_interaction_survey",
             "pre_age": "32",
             "pre_gender": "other"
+        },
+        {
+            "username": "test_participant",
+            "password": "agent_2_password",
+            "agent_name": "agent_2_chaotic",
+            "user_id": 28,
+            "survey_start_timestamp": "2026-06-22 17:32:47.013277",
+            "survey_end_timestamp": "2026-06-22 17:33:01.863446",
+            "survey_completed": "yes",
+            "interaction_type": "pre_interaction_survey",
+            "pre_age": "34",
+            "pre_gender": "female",
+            "pre_i_enjoy_using_technology": "4",
+            "pre_i_feel_comfortable_sharing_my_opinions_online": "2"
         }
     ]
 }
