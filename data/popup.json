@@ -107,6 +107,24 @@
             "user_id": 41,
             "interaction_type": "post_chat_popup_selection",
             "button_selected": "The AI was great!"
+        },
+        {
+            "timestamp": "2026-09-24 12:29:23.983376",
+            "username": "test587767908",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 43,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "The AI was great!"
+        },
+        {
+            "timestamp": "2026-09-24 12:30:29.468216",
+            "username": "test587767908",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 43,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "The AI was great!"
         }
     ]
 }

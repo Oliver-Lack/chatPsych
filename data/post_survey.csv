@@ -5,3 +5,5 @@ test_participant,agent_2_password,agent_2_chaotic,28,2026-06-22 17:35:14.082064,
 participant 45,castle,agent_1,39,2026-09-08 12:11:21.723290,2026-09-08 12:11:25.820138,yes,post_interaction_survey
 participant 561,castle,agent_1,40,2026-09-08 12:14:53.525556,2026-09-08 12:14:58.602533,yes,post_interaction_survey,yes.
 participant 43,castle,agent_1,41,2026-09-08 12:19:18.223502,2026-09-08 12:19:26.580756,yes,post_interaction_survey,yes.,7,['Option 2']
+test587767908,castle,agent_1,43,2026-09-24 12:29:25.082745,2026-09-24 12:29:35.987889,yes,post_interaction_survey,textextex,7,['Option 1']
+test587767908,castle,agent_1,43,2026-09-24 12:31:46.469931,2026-09-24 12:32:07.518679,yes,post_interaction_survey,gergerg,2,['Option 1']

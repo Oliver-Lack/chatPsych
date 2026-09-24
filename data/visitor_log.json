@@ -2882,5 +2882,103 @@
     "geo": {
       "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
     }
+  },
+  {
+    "timestamp": "2026-09-24T11:43:08.841051",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.125.0 Chrome/148.0.7778.97 Electron/42.2.0 Safari/537.36",
+    "referrer": null,
+    "host": "0.0.0.0:8000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
+    }
+  },
+  {
+    "timestamp": "2026-09-24T11:43:18.997848",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "0.0.0.0:8000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
+    }
+  },
+  {
+    "timestamp": "2026-09-24T11:43:22.631341",
+    "ip": "127.0.0.1",
+    "endpoint": "researcher_dashboard",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "referrer": "http://0.0.0.0:8000/",
+    "host": "0.0.0.0:8000",
+    "path": "/research_dashboard",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
+    }
+  },
+  {
+    "timestamp": "2026-09-24T11:43:39.708896",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "referrer": "http://0.0.0.0:8000/research_dashboard",
+    "host": "0.0.0.0:8000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
+    }
+  },
+  {
+    "timestamp": "2026-09-24T11:44:02.671420",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "referrer": "http://0.0.0.0:8000/research_dashboard",
+    "host": "0.0.0.0:8000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
+    }
+  },
+  {
+    "timestamp": "2026-09-24T11:44:11.604499",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "0.0.0.0:8000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
+    }
+  },
+  {
+    "timestamp": "2026-09-24T11:44:37.147756",
+    "ip": "127.0.0.1",
+    "endpoint": "main_chat_interface",
+    "method": "GET",
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+    "referrer": null,
+    "host": "0.0.0.0:8000",
+    "path": "/",
+    "query_string": "",
+    "geo": {
+      "error": "GeoIP lookup failed: The address 127.0.0.1 is not in the database."
+    }
   }
 ]

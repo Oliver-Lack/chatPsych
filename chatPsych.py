@@ -18,7 +18,7 @@ def _json_lock(json_path):
 load_dotenv(override=True)
 
 # Gotta import this after the env loading to make sure we don't run into API auth issues
-from API_LLM import API_Call, get_available_models, get_available_providers
+from api.API_LLM import API_Call, get_available_models, get_available_providers
 
 def ensure_data_directory():
     """Create data directory if it doesn't exist"""
@@ -222,7 +222,7 @@ def get_providers():
 def get_configured_providers():
     """Return list of providers with API keys configured (secure - no actual keys exposed)"""
     try:
-        from API_LLM import get_provider_status
+        from api.API_LLM import get_provider_status
         provider_status = get_provider_status()
         return jsonify({'provider_status': provider_status}), 200
     except Exception as e:

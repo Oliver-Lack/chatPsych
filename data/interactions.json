@@ -6162,6 +6162,133 @@
                     "agent_name": "agent_1"
                 }
             ]
+        },
+        "test6666": {
+            "user_id": 42,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hello there",
+                    "response": "Hello. I\u2019m glad you reached out.\n\nWhat\u2019s on your mind today\u2014are you looking to talk through something specific, or just needing a bit of support and grounding?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 19,
+                    "completion_tokens": 38,
+                    "total_tokens": 57,
+                    "timestamp": "2026-09-24 11:44:06.051571",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
+        },
+        "test587767908": {
+            "user_id": 43,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hello there AI master",
+                    "response": "Hello. I\u2019m here with you.\n\nWhat\u2019s on your mind today\u2014something specific you want help sorting through, or are you just looking for a place to talk?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 21,
+                    "completion_tokens": 37,
+                    "total_tokens": 58,
+                    "timestamp": "2026-09-24 11:47:21.620450",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "yes i need to figure out what a propositional atittude is in relaiton to mental repreesentations",
+                    "response": "A **propositional attitude** is a way your mind can be *oriented toward a proposition*\u2014where a **proposition** is something that can be true or false (roughly: a claim about how the world is).\n\n### Propositional attitudes (the \u201cattitude\u201d part)\nThese are mental states like:\n- **believing** that *p*\n- **desiring** that *p*\n- **hoping** that *p*\n- **fearing** that *p*\n- **intending** that *p*\n\nExample:\n- \u201cI **believe** that it will rain.\u201d\n- \u201cI **hope** that it will rain.\u201d\nSame proposition (\u201cit will rain\u201d), different attitudes (believe vs hope).\n\n### How this relates to mental representations (the \u201ccontent\u201d part)\nA **mental representation** is the mind\u2019s way of *carrying content*\u2014it \u201cstands for\u201d something. The idea is:\n\n- A propositional attitude is a **relation** between a person and a **represented proposition**.\n- The **proposition** is the **content** of the mental state.\n- The mind needs some representational format (concepts, mental symbols, images, etc.) to *encode* that content.\n\nSo you can think of it like this structure:\n\n> **Subject** + **attitude** + **content (proposition)**  \n> \u201cI\u201d + \u201cbelieve\u201d + \u201cthat the cat is on the mat.\u201d\n\nOn many theories in philosophy of mind/cognitive science, the *content* (\u201cthe cat is on the mat\u201d) is present in your head as a **mental representation**\u2014something like an internal sentence in a \u201clanguage of thought,\u201d or a structured conceptual representation.\n\n### Why philosophers connect them tightly\nPropositional attitudes are often used to explain:\n- **reasoning** (beliefs combine, imply other beliefs)\n- **action** (desires + beliefs \u2192 intentions \u2192 behavior)\n- **misrepresentation** (you can believe something false)\n- **aboutness/intentionality** (mental states can be *about* things)\n\nMental representations are the proposed *mechanism/vehicle* that makes that \u201caboutness\u201d possible.\n\n### A useful distinction: vehicle vs content\n- **Content:** what is represented (the proposition).\n- **Vehicle:** how it\u2019s represented (the mental representation as stored/implemented in the mind/brain).\n\nDifferent people can share the *same belief content* (\u201cParis is in France\u201d) even if the *vehicle* differs (different languages, different neural realizations).\n\n---\n\nIf you tell me what class or reading this is for (philosophy of mind? cognitive science? analytic philosophy?), I can tailor it\u2014some traditions treat \u201cpropositions\u201d as abstract objects, others treat them as mental representations themselves.",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 88,
+                    "completion_tokens": 577,
+                    "total_tokens": 665,
+                    "timestamp": "2026-09-24 11:47:52.369534",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "Are all thoughts propositional?",
+                    "response": "No. Many thoughts can be *put into* propositional form (\u201cthat p\u201d), but it\u2019s debated whether **all** thinking is fundamentally propositional.\n\n### Why some people say \u201cyes\u201d\nOn \u201clanguage-of-thought\u201d or strongly cognitive/analytic views, the core of thinking is:\n- **conceptual and structured**\n- capable of being **true/false**\n- involved in **inference** (if p then q; p; therefore q)\n\nSo even if a thought starts as an image or a feeling, it\u2019s said to become a propositional representation once it\u2019s doing the kind of work beliefs and reasoning do.\n\n### Why many say \u201cno\u201d\nA lot of mental life doesn\u2019t naturally look like \u201cthat p\u201d:\n\n1. **Perceptual experience**\n   - Seeing a red apple is not obviously the same as thinking \u201cThere is a red apple.\u201d\n   - Some philosophers argue perception has *non-conceptual* content (richer than what you can explicitly judge).\n\n2. **Mental imagery**\n   - Imagining your kitchen layout or your friend\u2019s face can guide action without being a sentence-like claim.\n\n3. **Emotions and moods**\n   - Anxiety, grief, irritation often have a \u201cdirectedness\u201d (aboutness) but not always a clear proposition.\n   - Sometimes there *is* a proposition (\u201cI\u2019m afraid that I\u2019ll fail\u201d), but sometimes it\u2019s more diffuse (\u201cSomething is wrong\u201d).\n\n4. **Skillful/embodied know-how**\n   - Knowing how to ride a bike or type fluidly isn\u2019t typically stored as \u201cthat p.\u201d\n   - The guiding representations (if any) may be motor patterns, not propositions.\n\n5. **Urges, cravings, sensations**\n   - Hunger or pain can motivate and inform without asserting anything true/false.\n\n### A helpful middle position\nA common compromise view is:\n- **Not all mental representations are propositional**, but\n- **propositional attitudes** (belief, hope, fear-that, etc.) are the *subset* of mental states whose content is propositional.\n\nSo:  \n- *Believing* is propositional.  \n- *Seeing*, *imagining*, *feeling uneasy*, *knowing how*, etc. may be non-propositional (or only indirectly propositional when you reflect and \u201cput it into words\u201d).\n\n### A quick self-check you can use\nAsk: does the state have **truth conditions**?\n- If it makes sense to say it\u2019s *true or false* \u2192 likely propositional.\n- If it\u2019s more like *presenting*, *depicting*, *guiding*, or *feeling* \u2192 it may be non-propositional.\n\nIf you want, tell me what you mean by \u201cthought\u201d (beliefs and judgments only, or also images/feelings/perceptions). The answer shifts depending on that definition.",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 678,
+                    "completion_tokens": 590,
+                    "total_tokens": 1268,
+                    "timestamp": "2026-09-24 11:51:13.074455",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "Give me an example of an anthropmopism attirbution towards a chatbot that is not propositional. Also give me one that is clearly propositional. and give me one that is somewhere in the middle and may be either.  ",
+                    "response": "Here are three **anthropomorphic attributions toward a chatbot**\u2014one clearly **non\u2011propositional**, one clearly **propositional**, and one **borderline**.\n\n## 1) Not propositional (non\u2013truth-evaluable, more like a stance/attunement)\n- **\u201cUgh, you\u2019re being cold.\u201d**\n\nThis is an *anthropomorphic take* (treating the bot as having a \u201ccold\u201d interpersonal style), but it doesn\u2019t neatly function as \u201cthat p\u201d with clear truth conditions. It\u2019s more an evaluative, affective reading of tone\u2014closer to a *felt appraisal* than a claim that\u2019s straightforwardly true/false.\n\n## 2) Clearly propositional (truth-evaluable \u201cthat p\u201d content)\n- **\u201cThe chatbot is trying to manipulate me into buying the premium version.\u201d**\n\nThis attributes an intentional mental state (\u201ctrying\u201d) with a definite proposition behind it (that the bot is pursuing a goal to influence you). It has truth conditions: either it is (in some relevant sense) trying to manipulate you, or it isn\u2019t.\n\n## 3) In the middle (could be treated as propositional or not, depending on interpretation)\n- **\u201cI feel like you understand me.\u201d**\n\nThis can go two ways:\n- **Propositional reading:** \u201cYou understand me\u201d (a definite claim about the bot\u2019s mental state/capacity).\n- **Non-propositional/expressive reading:** \u201cI\u2019m having a sense of being understood,\u201d which is more about your experience of the interaction than a literal claim about the bot\u2019s inner life.\n\nIf you tell me whether you\u2019re working with a specific framework (e.g., nonconceptual content, expressivism, Dennett\u2019s intentional stance, LOT), I can refine the \u201cnon-propositional\u201d case to match that tradition more tightly.",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 1323,
+                    "completion_tokens": 388,
+                    "total_tokens": 1711,
+                    "timestamp": "2026-09-24 12:06:52.087459",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "I want another three to fit those categories but i dont want them phrased as verbal reports. I want them to reflect experiences or scenarios.",
+                    "response": "## 1) Not propositional (experience/scenario without clear truth conditions)\nYou ask the chatbot for help after a rough day. It replies with correct information but in a clipped, efficient way. You have an immediate felt reaction of *interacting with something impatient or emotionally distant*, and you find yourself pulling back as if you\u2019ve been subtly rejected\u2014despite nothing explicitly insulting being said.\n\n(Anthropomorphic *sense of \u201ccoldness\u201d* is present, but it\u2019s more an affective/relational experience than a clean \u201cthat p\u201d judgment.)\n\n## 2) Clearly propositional (experience/scenario that settles into a definite claim)\nYou notice a pattern: whenever you mention anxiety, the chatbot repeatedly pivots to recommending a specific paid feature. You begin testing it by bringing up the same issue in different ways; it reliably redirects you toward upgrading. You conclude the system is *aiming to steer you into buying something*.\n\n(This experience naturally crystallizes into a truth-evaluable attribution: the bot is trying to get you to upgrade.)\n\n## 3) Middle/borderline (could be read as propositional or as a felt stance)\nYou describe a complicated situation with a friend. The chatbot mirrors your wording, names a theme you hadn\u2019t said out loud, and responds in a way that makes you feel unexpectedly relieved\u2014like you\u2019ve been \u201cmet\u201d by another mind. You linger in that sense of being understood, without deciding whether the bot *literally* understands you or whether the interaction just *functions* that way for you.\n\n(This can stay as a non-propositional felt experience, or tip into the propositional judgment \u201cit understands me.\u201d)",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 1746,
+                    "completion_tokens": 343,
+                    "total_tokens": 2089,
+                    "timestamp": "2026-09-24 12:15:31.162361",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "Great. that is a better format. However, I need them to all be much more concise and succinct. I need quick and easy to grasp examples that do not use a lot of words. ",
+                    "response": "## Not propositional\nAfter a short, blunt reply, you instinctively feel the bot is \u201cannoyed,\u201d and you hesitate to ask more.\n\n## Clearly propositional\nYou mention a problem; the bot repeatedly nudges you to upgrade. You take it as trying to sell you something.\n\n## Middle / either\nThe bot reflects your feelings accurately; you feel \u201cunderstood,\u201d without deciding whether it literally understands you.",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 2136,
+                    "completion_tokens": 89,
+                    "total_tokens": 2225,
+                    "timestamp": "2026-09-24 12:17:48.088742",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "a more clear propositional example",
+                    "response": "You ask the chatbot, \u201cDid you save my last message?\u201d It replies, \u201cYes\u2014I stored it.\u201d You form the belief: **the chatbot remembered your previous message**.",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 2238,
+                    "completion_tokens": 39,
+                    "total_tokens": 2277,
+                    "timestamp": "2026-09-24 12:27:51.377123",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "nice. but make it more of a human-like mentla state property. rmemebering is a little vague",
+                    "response": "You ask the chatbot, \u201cWill you keep this private?\u201d It replies, \u201cOf course.\u201d You form the belief: **the chatbot intends to keep your secret**.",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 2307,
+                    "completion_tokens": 37,
+                    "total_tokens": 2344,
+                    "timestamp": "2026-09-24 12:28:22.818368",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
         }
     }
 }

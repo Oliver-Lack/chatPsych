@@ -161,6 +161,20 @@
             "pre_gender": "male",
             "pre_enjoy": "5",
             "pre_trust": "1"
+        },
+        {
+            "username": "test587767908",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 43,
+            "survey_start_timestamp": "2026-09-24 11:46:47.093759",
+            "survey_end_timestamp": "2026-09-24 11:47:06.038379",
+            "survey_completed": "yes",
+            "interaction_type": "pre_interaction_survey",
+            "pre_age": "43",
+            "pre_gender": "male",
+            "pre_enjoy": "1",
+            "pre_trust": "2"
         }
     ]
 }

@@ -1,6 +1,6 @@
 # chatPsych
   
-chatPsych is an open-source Artificial Intelligence (AI) interface web app for Human-AI interaction research. 
+chatPsych is an open-source AI chatbot/assistant interface web app for building Human-AI interaction experiments. To deploy, follow deployment_README directory instructions.
 <br> For more information: www.chatPsych.org
 
 <img src="static/images/Demo/login.png" alt="alt text" width="800"/>
@@ -90,10 +90,7 @@ This interface offers a method for experimental designs that require prompt engi
 
 ## Updates & Message to Researchers
 
-**to do list**:
-- Validate new visitor_log functionality.
-
-**Prospective updates include:**
+**active update list**:
 -> Text-audio api integration and graphics
 -> MCP integration (e.g., RAG, CAG, and web-search)
 -> Image output integration for multi-modal models
