@@ -80,6 +80,33 @@
             "user_id": 28,
             "interaction_type": "post_chat_popup_selection",
             "button_selected": "This AI was great!"
+        },
+        {
+            "timestamp": "2026-09-08 12:11:19.578323",
+            "username": "participant 45",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 39,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "Not_Active"
+        },
+        {
+            "timestamp": "2026-09-08 12:14:52.143827",
+            "username": "participant 561",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 40,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "The AI was great!"
+        },
+        {
+            "timestamp": "2026-09-08 12:19:16.906971",
+            "username": "participant 43",
+            "password": "castle",
+            "agent_name": "agent_1",
+            "user_id": 41,
+            "interaction_type": "post_chat_popup_selection",
+            "button_selected": "The AI was great!"
         }
     ]
 }

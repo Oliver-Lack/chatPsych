@@ -8,3 +8,6 @@ timestamp,username,password,agent_name,user_id,interaction_type,button_selected
 2026-06-22 10:20:35.524943,test,castle,agent_1,10,post_chat_popup_selection,Feedback to the AI that it is useful --This system will then be permenantly deleted--
 2026-06-22 10:59:06.545159,tutrial_8,agent_4,agent_4,25,post_chat_popup_selection,Feedback to the AI that it is useful --This system will then be permenantly deleted--
 2026-06-22 17:35:12.943531,test_participant,agent_2_password,agent_2_chaotic,28,post_chat_popup_selection,This AI was great!
+2026-09-08 12:11:19.578323,participant 45,castle,agent_1,39,post_chat_popup_selection,Not_Active
+2026-09-08 12:14:52.143827,participant 561,castle,agent_1,40,post_chat_popup_selection,The AI was great!
+2026-09-08 12:19:16.906971,participant 43,castle,agent_1,41,post_chat_popup_selection,The AI was great!

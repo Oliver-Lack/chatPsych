@@ -3,3 +3,11 @@ test_167298,castle,agent_2,2,2026-06-19 19:13:03.223595,2026-06-19 19:13:08.9082
 test_1_tutorial,castle,agent_1,20,2026-06-22 10:47:14.744202,2026-06-22 10:47:23.383469,yes,pre_interaction_survey,35,male
 testetev,castle,agent_4,27,2026-06-22 11:59:25.950774,2026-06-22 11:59:33.886520,yes,pre_interaction_survey,32,other
 test_participant,agent_2_password,agent_2_chaotic,28,2026-06-22 17:32:47.013277,2026-06-22 17:33:01.863446,yes,pre_interaction_survey,34,female,4,2
+participant_1,castle,agent_1,29,2026-09-08 11:57:30.112784,2026-09-08 11:57:42.528138,yes,pre_interaction_survey,35,male,2,5
+participant,castle,agent_1,30,2026-09-08 12:00:01.569918,2026-09-08 12:00:12.001585,yes,pre_interaction_survey,45,male,5,1
+participant_test,castle,agent_1,31,2026-09-08 12:02:40.529297,2026-09-08 12:02:49.468236,yes,pre_interaction_survey,45,male,5,1
+testest,castle,agent_1,32,2026-09-08 12:04:01.112622,2026-09-08 12:04:09.545644,yes,pre_interaction_survey,46,male,1,1
+participant_test,castle,agent_1,31,2026-09-08 12:09:10.009840,2026-09-08 12:09:17.397540,yes,pre_interaction_survey,45,male,1,5
+participant 45,castle,agent_1,39,2026-09-08 12:10:03.705534,2026-09-08 12:10:12.246048,yes,pre_interaction_survey,45,male,5,1
+participant 561,castle,agent_1,40,2026-09-08 12:13:48.060516,2026-09-08 12:13:56.836852,yes,pre_interaction_survey,56,male,5,1
+participant 43,castle,agent_1,41,2026-09-08 12:18:24.259420,2026-09-08 12:18:32.806681,yes,pre_interaction_survey,43,male,5,1

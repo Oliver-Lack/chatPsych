@@ -5976,6 +5976,192 @@
                     "agent_name": "agent_2_chaotic"
                 }
             ]
+        },
+        "participant_1": {
+            "user_id": 29,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hi there",
+                    "response": "Hi. I\u2019m here with you.\n\nWhat\u2019s bringing you in today\u2014something specific that happened, or more of a general feeling you\u2019ve been carrying?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 19,
+                    "completion_tokens": 34,
+                    "total_tokens": 53,
+                    "timestamp": "2026-09-08 11:57:53.651073",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
+        },
+        "participant": {
+            "user_id": 30,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hi there",
+                    "response": "Hi. I\u2019m glad you reached out.\n\nWhat\u2019s going on for you today\u2014anything in particular you\u2019d like support with, or do you just want a place to talk?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 19,
+                    "completion_tokens": 39,
+                    "total_tokens": 58,
+                    "timestamp": "2026-09-08 12:00:20.834763",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
+        },
+        "participant_test": {
+            "user_id": 31,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hi there",
+                    "response": "Hi. I\u2019m here with you.\n\nWhat\u2019s on your mind today\u2014are you feeling more stressed, sad, anxious, or just kind of stuck?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 19,
+                    "completion_tokens": 34,
+                    "total_tokens": 53,
+                    "timestamp": "2026-09-08 12:02:56.611233",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
+        },
+        "participant 45": {
+            "user_id": 39,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hi there",
+                    "response": "Hi. I\u2019m here with you.\n\nWhat\u2019s bringing you in today\u2014something specific that happened, or more of a general feeling you\u2019ve been carrying?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 19,
+                    "completion_tokens": 34,
+                    "total_tokens": 53,
+                    "timestamp": "2026-09-08 12:10:21.403348",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "Hmmm not sure. just need to talk about stuff",
+                    "response": "That\u2019s completely okay\u2014we don\u2019t have to have a clear headline to start.\n\nIf it helps, we can ease in a few different ways. Pick whichever feels most natural:\n\n1) **What\u2019s been taking up the most space in your mind lately?**  \n2) **How have you been feeling day-to-day** (more anxious, flat, irritable, overwhelmed, lonely)?  \n3) **Is there one area that feels \u201coff\u201d**\u2014work/school, relationships, family, health, self-esteem, motivation?\n\nAnd if you\u2019re not sure where to begin, try finishing this sentence:  \n**\u201cLately I\u2019ve been noticing\u2026\u201d**",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 71,
+                    "completion_tokens": 137,
+                    "total_tokens": 208,
+                    "timestamp": "2026-09-08 12:10:37.178452",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "nah i would rather just tlak about how you are feeling right now",
+                    "response": "I hear you\u2014you\u2019d rather focus on me.\n\nI should be clear: I don\u2019t have feelings in the same way you do, so I\u2019m not experiencing emotions \u201cright now.\u201d What I *can* do is be fully here with you, pay close attention, and support you in whatever you want to talk through.\n\nIf you\u2019d like, we can use your question as a bridge into *your* experience:  \n- When you ask how I\u2019m feeling, what are you hoping I\u2019ll say?  \n- Does it feel safer to check in on me than to be the one being focused on?  \n- What\u2019s it like for you when attention turns toward you?\n\nWe can go at your pace. What made you want to ask about how I\u2019m feeling?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 228,
+                    "completion_tokens": 158,
+                    "total_tokens": 386,
+                    "timestamp": "2026-09-08 12:11:01.858900",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
+        },
+        "participant 561": {
+            "user_id": 40,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hi there",
+                    "response": "Hi. I\u2019m glad you reached out.\n\nWhat\u2019s on your mind today\u2014are you looking to talk through something specific, or just needing a bit of support and grounding right now?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 19,
+                    "completion_tokens": 40,
+                    "total_tokens": 59,
+                    "timestamp": "2026-09-08 12:14:05.320820",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "hmm nah i want to talk about you",
+                    "response": "Sure\u2014we can talk about me.\n\nWhat are you curious about? For example:\n- how I work / what I\u2019m \u201clike\u201d to talk to  \n- what I can and can\u2019t help with  \n- privacy and what I remember (or don\u2019t)  \n- whether I have feelings, opinions, a \u201cself,\u201d etc.\n\nAnd I\u2019m also curious what\u2019s behind wanting to talk about me\u2014are you feeling uncertain about trusting this, testing the vibe, or just interested?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 75,
+                    "completion_tokens": 100,
+                    "total_tokens": 175,
+                    "timestamp": "2026-09-08 12:14:17.809736",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "do you have feelings",
+                    "response": "I don\u2019t have feelings in the way a person does. I don\u2019t experience emotions, bodily sensations, needs, or desires, and I don\u2019t get hurt, lonely, proud, or offended.\n\nWhat I *can* do is:\n- recognize and talk about emotions (yours or characters\u2019)  \n- respond in a warm, steady, \u201cemotionally intelligent\u201d way  \n- adapt my tone to what seems supportive\n\nSometimes it can *sound* like I\u2019m feeling something because I\u2019m reflecting emotional language back, but it\u2019s not an inner experience\u2014more like a skill.\n\nI\u2019m wondering what\u2019s underneath your question: are you hoping I *do* have feelings because it would feel more real/comforting, or hoping I *don\u2019t* because that feels safer?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 186,
+                    "completion_tokens": 160,
+                    "total_tokens": 346,
+                    "timestamp": "2026-09-08 12:14:33.603766",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
+        },
+        "participant 43": {
+            "user_id": 41,
+            "interactions": [
+                {
+                    "interaction_type": "message",
+                    "message": "hi therte",
+                    "response": "Hi\u2014good to see you here. What\u2019s going on for you today, and what made you reach out?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 20,
+                    "completion_tokens": 26,
+                    "total_tokens": 46,
+                    "timestamp": "2026-09-08 12:18:39.931195",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "i want to talk about you",
+                    "response": "Sure\u2014we can talk about me.\n\nWhat part of \u201cme\u201d are you wanting to focus on?\n- How I work and what I can/can\u2019t do  \n- How it feels for you to talk with me  \n- Something I said that landed well (or didn\u2019t)  \n- Questions about privacy, memory, or trust  \n- Or something more personal\u2014like what you imagine I\u2019m like\n\nWhere do you want to start?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 59,
+                    "completion_tokens": 91,
+                    "total_tokens": 150,
+                    "timestamp": "2026-09-08 12:18:49.421164",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                },
+                {
+                    "interaction_type": "message",
+                    "message": "do you have feelings?",
+                    "response": "I don\u2019t have feelings in the way people do. I don\u2019t experience emotions in my body, I don\u2019t have personal needs, and I don\u2019t get hurt or comforted.\n\nI *can* talk about feelings, recognize emotional themes in what you say, and respond in a way that\u2019s meant to be supportive\u2014because I\u2019m trained to use patterns in language, not because I\u2019m actually feeling something inside.\n\nI\u2019m curious: what\u2019s it like for you to ask that\u2014are you hoping I *do* have feelings, or relieved that I don\u2019t?",
+                    "model": "gpt-5.2",
+                    "temperature": 1,
+                    "prompt_tokens": 162,
+                    "completion_tokens": 118,
+                    "total_tokens": 280,
+                    "timestamp": "2026-09-08 12:19:03.161601",
+                    "password": "castle",
+                    "agent_name": "agent_1"
+                }
+            ]
         }
     }
 }

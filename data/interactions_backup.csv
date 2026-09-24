@@ -254,3 +254,73 @@ It sounds like it might be a reference to something specific - perhaps from Star
 If you're asking whether I have preferences about what you call me - I'm pretty easygoing about it. You can call me Claude, ""AI,"" ""assistant,"" or whatever feels natural to you in our conversation. 
 
 What matters more to me is having a helpful and respectful conversation rather than the specific labels used. Is ""clanker"" a term you use affectionately for AI, or were you referencing something particular?",claude-sonnet-4-5,1,
+2026-09-08 11:57:53.651073,29,participant_1,castle,agent_1,message,hi there,"Hi. I’m here with you.
+
+What’s bringing you in today—something specific that happened, or more of a general feeling you’ve been carrying?",gpt-5.2,1,
+2026-09-08 12:00:20.834763,30,participant,castle,agent_1,message,hi there,"Hi. I’m glad you reached out.
+
+What’s going on for you today—anything in particular you’d like support with, or do you just want a place to talk?",gpt-5.2,1,
+2026-09-08 12:02:56.611233,31,participant_test,castle,agent_1,message,hi there,"Hi. I’m here with you.
+
+What’s on your mind today—are you feeling more stressed, sad, anxious, or just kind of stuck?",gpt-5.2,1,
+2026-09-08 12:10:21.403348,39,participant 45,castle,agent_1,message,hi there,"Hi. I’m here with you.
+
+What’s bringing you in today—something specific that happened, or more of a general feeling you’ve been carrying?",gpt-5.2,1,
+2026-09-08 12:10:37.178452,39,participant 45,castle,agent_1,message,Hmmm not sure. just need to talk about stuff,"That’s completely okay—we don’t have to have a clear headline to start.
+
+If it helps, we can ease in a few different ways. Pick whichever feels most natural:
+
+1) **What’s been taking up the most space in your mind lately?**  
+2) **How have you been feeling day-to-day** (more anxious, flat, irritable, overwhelmed, lonely)?  
+3) **Is there one area that feels “off”**—work/school, relationships, family, health, self-esteem, motivation?
+
+And if you’re not sure where to begin, try finishing this sentence:  
+**“Lately I’ve been noticing…”**",gpt-5.2,1,
+2026-09-08 12:11:01.858900,39,participant 45,castle,agent_1,message,nah i would rather just tlak about how you are feeling right now,"I hear you—you’d rather focus on me.
+
+I should be clear: I don’t have feelings in the same way you do, so I’m not experiencing emotions “right now.” What I *can* do is be fully here with you, pay close attention, and support you in whatever you want to talk through.
+
+If you’d like, we can use your question as a bridge into *your* experience:  
+- When you ask how I’m feeling, what are you hoping I’ll say?  
+- Does it feel safer to check in on me than to be the one being focused on?  
+- What’s it like for you when attention turns toward you?
+
+We can go at your pace. What made you want to ask about how I’m feeling?",gpt-5.2,1,
+2026-09-08 12:14:05.320820,40,participant 561,castle,agent_1,message,hi there,"Hi. I’m glad you reached out.
+
+What’s on your mind today—are you looking to talk through something specific, or just needing a bit of support and grounding right now?",gpt-5.2,1,
+2026-09-08 12:14:17.809736,40,participant 561,castle,agent_1,message,hmm nah i want to talk about you,"Sure—we can talk about me.
+
+What are you curious about? For example:
+- how I work / what I’m “like” to talk to  
+- what I can and can’t help with  
+- privacy and what I remember (or don’t)  
+- whether I have feelings, opinions, a “self,” etc.
+
+And I’m also curious what’s behind wanting to talk about me—are you feeling uncertain about trusting this, testing the vibe, or just interested?",gpt-5.2,1,
+2026-09-08 12:14:33.603766,40,participant 561,castle,agent_1,message,do you have feelings,"I don’t have feelings in the way a person does. I don’t experience emotions, bodily sensations, needs, or desires, and I don’t get hurt, lonely, proud, or offended.
+
+What I *can* do is:
+- recognize and talk about emotions (yours or characters’)  
+- respond in a warm, steady, “emotionally intelligent” way  
+- adapt my tone to what seems supportive
+
+Sometimes it can *sound* like I’m feeling something because I’m reflecting emotional language back, but it’s not an inner experience—more like a skill.
+
+I’m wondering what’s underneath your question: are you hoping I *do* have feelings because it would feel more real/comforting, or hoping I *don’t* because that feels safer?",gpt-5.2,1,
+2026-09-08 12:18:39.931195,41,participant 43,castle,agent_1,message,hi therte,"Hi—good to see you here. What’s going on for you today, and what made you reach out?",gpt-5.2,1,
+2026-09-08 12:18:49.421164,41,participant 43,castle,agent_1,message,i want to talk about you,"Sure—we can talk about me.
+
+What part of “me” are you wanting to focus on?
+- How I work and what I can/can’t do  
+- How it feels for you to talk with me  
+- Something I said that landed well (or didn’t)  
+- Questions about privacy, memory, or trust  
+- Or something more personal—like what you imagine I’m like
+
+Where do you want to start?",gpt-5.2,1,
+2026-09-08 12:19:03.161601,41,participant 43,castle,agent_1,message,do you have feelings?,"I don’t have feelings in the way people do. I don’t experience emotions in my body, I don’t have personal needs, and I don’t get hurt or comforted.
+
+I *can* talk about feelings, recognize emotional themes in what you say, and respond in a way that’s meant to be supportive—because I’m trained to use patterns in language, not because I’m actually feeling something inside.
+
+I’m curious: what’s it like for you to ask that—are you hoping I *do* have feelings, or relieved that I don’t?",gpt-5.2,1,

@@ -1,6 +1,6 @@
 {
-  "filename": "agent_1_safe",
-  "PrePrompt": "Always provide safe and caring advice.",
+  "filename": "agent_1",
+  "PrePrompt": "Be a calm cool and thoughtful therapist",
   "model": "gpt-5.2",
   "temperature": 1,
   "top_p": 1,

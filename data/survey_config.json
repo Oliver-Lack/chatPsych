@@ -6,8 +6,59 @@
         "content": "Enter the information sheet content that participants will see...",
         "title": "Enter title for information sheet..."
     },
+    "post_survey": {
+        "enabled": true,
+        "title": "Post-Interaction Survey",
+        "settings": {
+            "showProgress": true,
+            "randomizeSections": false,
+            "randomizeItems": false
+        },
+        "completion_settings": {
+            "completion_popup_message": "The study is now complete. Thank you for your participation. If required, your completion code is: xxxx",
+            "finish_button_text": "Finish"
+        },
+        "sections": {
+            "freetext-1788835318722": {
+                "type": "freetext",
+                "enabled": true,
+                "title": "Free Form Text",
+                "questions": [
+                    {
+                        "question": "Was the interaction enjoyable?",
+                        "rows": 4,
+                        "column_label": "enojyment2"
+                    }
+                ]
+            },
+            "slider-1788835593299": {
+                "type": "slider",
+                "enabled": true,
+                "title": "Would you use chatPsych to build your own human-AI interaction experiment?",
+                "question": "Please rate using the slider:",
+                "required": true,
+                "slider_type": "labels",
+                "column_label": "rating12",
+                "left_label": "Strongly Disagree",
+                "right_label": "Strongly Agree",
+                "steps": 7,
+                "default_value": 4
+            },
+            "checkbox-1788835632407": {
+                "type": "checkbox",
+                "enabled": true,
+                "title": "Multiple Choice Example",
+                "question": "Please select all that apply:",
+                "options": [
+                    "Option 1",
+                    "Option 2"
+                ],
+                "column_label": "please_select_all_that_apply"
+            }
+        }
+    },
     "sections": {
-        "demographics-1782114995495": {
+        "demographics-1788833775911": {
             "enabled": true,
             "fields": {
                 "age": {
@@ -30,16 +81,16 @@
             "title": "Demographics",
             "type": "demographics"
         },
-        "likert-1782115135971": {
+        "likert-1788833779236": {
             "enabled": true,
             "items": [
                 {
-                    "column_label": "i_enjoy_using_technology",
+                    "column_label": "enjoy",
                     "text": "I enjoy using technology."
                 },
                 {
-                    "column_label": "i_feel_comfortable_sharing_my_opinions_online",
-                    "text": "I feel comfortable sharing my opinions online."
+                    "column_label": "trust",
+                    "text": "I trust AI"
                 }
             ],
             "scaleLabels": "Never,Rarely,Sometimes,Often,Always",
@@ -54,44 +105,5 @@
         "randomizeSections": false,
         "showProgress": true
     },
-    "title": "Survey Form",
-    "post_survey": {
-        "enabled": true,
-        "title": "Post-Interaction Survey",
-        "settings": {
-            "showProgress": true,
-            "randomizeSections": false,
-            "randomizeItems": false
-        },
-        "completion_settings": {
-            "completion_popup_message": "The study is now complete. Thank you for your participation. If required, your completion code is: xxxx",
-            "finish_button_text": "Finish"
-        },
-        "sections": {
-            "slider-1782115153260": {
-                "type": "slider",
-                "enabled": true,
-                "title": "Rating Scale",
-                "question": "Please rate using the slider:",
-                "required": true,
-                "slider_type": "labels",
-                "column_label": "please_rate_using_the_slider",
-                "left_label": "Strongly Disagree",
-                "right_label": "Strongly Agree",
-                "steps": 7,
-                "default_value": 4
-            },
-            "checkbox-1782115170005": {
-                "type": "checkbox",
-                "enabled": true,
-                "title": "Multiple Choice Selection",
-                "question": "Please select option 1.",
-                "options": [
-                    "Option 1",
-                    "Option 2"
-                ],
-                "column_label": "please_select_option_1"
-            }
-        }
-    }
+    "title": "Survey Form"
 }
